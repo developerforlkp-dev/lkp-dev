@@ -2554,14 +2554,14 @@ export function BookingSystem({ listing, type = "experience", selectedAddOns = [
   }, [eventIdForAvailability, isEventBooking, show]);
 
   useEffect(() => {
-    if (isEventBooking) {
-      // For events, also reset selected slots when date changes
-      if (!pendingRestoreRef.current) {
-        setSelectedEventSlotIds([]);
-        setStartTime(null);
-      }
-      return;
-    }
+    if (!isEventBooking || pendingRestoreRef.current) return;
+
+    setSelectedEventSlotIds([]);
+    setStartTime(null);
+  }, [eventIdForAvailability, isEventBooking, selectedDateKey]);
+
+  useEffect(() => {
+    if (isEventBooking) return;
 
     if (!pendingRestoreRef.current) {
       setStartTime(null);

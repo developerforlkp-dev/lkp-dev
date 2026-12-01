@@ -1791,6 +1791,7 @@ function VisitorInformation({ place }) {
   }, [place?.ticketCategories]);
 
   const hasTicketCategories = ticketCategories.length > 0;
+  const singleTicketGuestCount = ticketCategories.length === 1 ? Number(ticketCategories[0]?.guestCount) : 0;
   const isFreeEntry = place?.entryType && String(place.entryType).toLowerCase() === "free";
   const entryFeeDisplay = isFreeEntry 
     ? "Free" 
@@ -1966,9 +1967,15 @@ function VisitorInformation({ place }) {
                           {cat?.name || "General"} · ₹{parseFloat(cat?.price) || cat?.price}
                         </span>
                       ))}
-                      {ticketCategories.length > 2 && (
+                      {singleTicketGuestCount > 0 && (
+                        <span style={{ flexBasis: "100%", fontSize: 11, color: M }}>
+                          Includes up to {singleTicketGuestCount} {singleTicketGuestCount === 1 ? "guest" : "guests"}
+                        </span>
+                      )}
+                      {ticketCategories.length >= 2 && (
                         <button
                           type="button"
+                          aria-haspopup="dialog"
                           onClick={() => setShowAllTickets(true)}
                           style={{
                             padding: "2px 8px",
@@ -1991,7 +1998,7 @@ function VisitorInformation({ place }) {
                           onMouseOver={e => { e.currentTarget.style.transform = "scale(1.05)"; e.currentTarget.style.boxShadow = "0 4px 8px rgba(0,0,0,0.15)"; }}
                           onMouseOut={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.boxShadow = "0 2px 4px rgba(0,0,0,0.1)"; }}
                         >
-                          +{ticketCategories.length - 2} More
+                          {ticketCategories.length === 2 ? "View Details" : `+${ticketCategories.length - 2} More`}
                           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9" /></svg>
                         </button>
                       )}
