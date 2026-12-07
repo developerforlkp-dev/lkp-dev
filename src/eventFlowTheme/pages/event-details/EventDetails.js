@@ -4093,12 +4093,15 @@ function Tickets({ event }) {
 
 /* ─── MAIN ───────────────────────────────────────── */
 export default function EventDetails() {
-  const location = useLocation();
+  const { search } = useLocation();
+  const eventId = new URLSearchParams(search).get('id') || '3';
+
+  return <EventDetailsContent key={eventId} eventId={eventId} />;
+}
+
+function EventDetailsContent({ eventId }) {
   const heroRef = useRef(null);
-  const history = useHistory();
   const isMobile = useMobileView();
-  const queryParams = new URLSearchParams(location.search);
-  const eventId = queryParams.get('id') || '3';
   const { tokens: { BG, FG, A, W, B, M, AL }, theme } = useTheme();
 
   const [event, setEvent] = useState(null);
