@@ -3719,8 +3719,29 @@ function ExperiencePolicies({ listing, isDirectBooking = false }) {
 
   return (
     <section className="policies-section" style={{ background: theme === 'dark' ? BG : W, padding: "64px 0" }}>
+      <style>{`
+        @media (min-width: 1025px) {
+          .policies-section .guidelines-intro {
+            position: sticky;
+            top: 120px;
+            align-self: start;
+            padding: 8px 0 24px;
+          }
+          .policies-section .guidelines-intro::before {
+            content: "";
+            display: block;
+            width: 40px;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--guideline-accent);
+            margin-bottom: 22px;
+            opacity: .6;
+          }
+        }
+      `}</style>
       <div style={{ width: "calc(100% - 80px)", maxWidth: "1200px", margin: "0 auto" }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "start" }} className="pol-grid">
+          <div className="guidelines-intro" style={{ "--guideline-accent": A }}>
           <Rev delay={0.1}>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: "12px", fontWeight: 700, color: A, letterSpacing: "0.15em", textTransform: "uppercase", display: "block", marginBottom: "12px", fontFamily: '"Inter", sans-serif' }}>
@@ -3734,6 +3755,7 @@ function ExperiencePolicies({ listing, isDirectBooking = false }) {
               </p>
             </div>
           </Rev>
+          </div>
           <Rev delay={0.2}>
             <div>
               {policies.length > 0 ? (
