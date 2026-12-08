@@ -2591,6 +2591,27 @@ function Rules({ event }) {
     <section id="rules" style={{ background: BG, padding: "32px 80px" }}>
       <div style={{ maxWidth: 1320, margin: "0 auto" }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "start" }} className="pol-grid">
+          <style>{`
+            @media (min-width: 1025px) {
+              .pol-grid .guidelines-intro {
+                position: sticky;
+                top: 120px;
+                align-self: start;
+                padding: 8px 0 24px;
+              }
+              .pol-grid .guidelines-intro::before {
+                content: "";
+                display: block;
+                width: 40px;
+                height: 3px;
+                border-radius: 3px;
+                background: var(--guideline-accent);
+                margin-bottom: 22px;
+                opacity: .6;
+              }
+            }
+          `}</style>
+          <div className="guidelines-intro" style={{ "--guideline-accent": A }}>
           <Rev delay={0.1}>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: "12px", fontWeight: 700, color: A, letterSpacing: "0.15em", textTransform: "uppercase", display: "block", marginBottom: "16px", fontFamily: '"Inter", sans-serif' }}>
@@ -2604,6 +2625,7 @@ function Rules({ event }) {
               </p>
             </div>
           </Rev>
+          </div>
           <Rev delay={0.2}>
             <div>
               {policies.length > 0 ? (
