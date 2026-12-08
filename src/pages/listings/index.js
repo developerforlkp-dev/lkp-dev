@@ -1,6 +1,7 @@
 import { countActiveFilters, getCategorySelections, readCategoryFilterParams, writeCategoryFilterParams } from "../../utils/listingFilters";
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import ReactDOM from "react-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLocation, useHistory } from "react-router-dom";
 import cn from "classnames";
 import moment from "moment";
@@ -19,6 +20,41 @@ import Loader from "../../components/Loader";
 import TravelJourneyIllustration from "../../components/TravelJourneyIllustration";
 
 const GOOGLE_MAPS_SCRIPT_ID = "google-maps-places-script";
+
+const MobileSelectionSummary = ({ labels }) => {
+  const [expanded, setExpanded] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const transition = { duration: reduceMotion ? 0 : 0.22, ease: "easeInOut" };
+  return (
+    <div className={styles.mobileSelectionCard}>
+      <button type="button" className={styles.selectionToggle} aria-expanded={expanded}
+        aria-controls="mobile-selected-filters" onClick={() => setExpanded(!expanded)}>
+        <span className={styles.selectionIcon}><MapPin size={20} aria-hidden="true" /></span>
+        <span className={styles.selectionCopy}>
+          <strong>Filtered by category</strong>
+          {!expanded && <span className={styles.selectionPreview}>
+            <span>{labels.slice(0, 3).join(", ")}</span>
+            {labels.length > 3 && <small>+ {labels.length - 3} more selections</small>}
+          </span>}
+        </span>
+        <motion.span className={styles.selectionArrow} animate={{ rotate: expanded ? 180 : 0 }} transition={transition}>
+          <ChevronDown size={18} aria-hidden="true" />
+        </motion.span>
+      </button>
+      <div id="mobile-selected-filters" aria-live="polite">
+        <AnimatePresence initial={false} mode="wait">
+          {expanded && <motion.div key="expanded"
+            initial={{ height: 0, opacity: 0, y: -3 }}
+            animate={{ height: "auto", opacity: 1, y: 0 }}
+            exit={{ height: 0, opacity: 0, y: -3 }} transition={transition}
+            style={{ overflow: "hidden" }}>
+            <div className={styles.expandedSelections}>{labels.join(", ")}</div>
+          </motion.div>}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+};
 const GOOGLE_MAPS_API_KEY = process.env.REACT_APP_GOOGLE_MAPS_API_KEY;
 
 const categoryOptions = [
@@ -722,9 +758,6 @@ const Listings = () => {
     }).filter(Boolean);
   }, [filters.apiCategoryFilter, businessInterestFilters]);
   const displayCategoryTitle = displayCategoryLabels.join(", ");
-  const locationSelection = getCategorySelections(filters.apiCategoryFilter).some(
-    (selection) => /district|location/i.test(selection.categoryType)
-  );
 
   return (
     <div className={cn("section", styles.section)}>
@@ -1068,20 +1101,7 @@ const Listings = () => {
                 <div className={styles.categoryFilterTitle}>
                   Filtered by category: {displayCategoryTitle}
                 </div>
-                <details className={styles.mobileSelectionCard}>
-                  <summary>
-                    <span className={styles.selectionIcon}><MapPin size={20} aria-hidden="true" /></span>
-                    <span className={styles.selectionCopy}>
-                      <strong>Filtered by category</strong>
-                      <span>{displayCategoryLabels.slice(0, 3).join(", ")}</span>
-                      {displayCategoryLabels.length > 3 && (
-                        <small>+ {displayCategoryLabels.length - 3} more {locationSelection ? "districts" : "selections"}</small>
-                      )}
-                    </span>
-                    <ChevronDown className={styles.selectionArrow} size={18} aria-hidden="true" />
-                  </summary>
-                  <div className={styles.expandedSelections}>{displayCategoryLabels.join(", ")}</div>
-                </details>
+                <MobileSelectionSummary labels={displayCategoryLabels} />
                 </React.Fragment>
               )}
 

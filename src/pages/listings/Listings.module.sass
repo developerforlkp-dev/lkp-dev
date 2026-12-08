@@ -724,8 +724,13 @@ input.searchInput
         +dark
             background: #12343b
             color: $n8
-        summary
+        .selectionToggle
             display: flex
+            width: 100%
+            background: transparent
+            border: 0
+            color: inherit
+            font-family: inherit
             align-items: center
             gap: 10px
             padding: 12px
@@ -743,8 +748,19 @@ input.searchInput
             font-size: 12px
             line-height: 1.5
             overflow-wrap: anywhere
-        &[open] .selectionArrow
-            transform: rotate(180deg)
+
+.selectionToggle
+    .selectionCopy strong
+        margin-bottom: 0
+
+.selectionCopy .selectionPreview
+    margin-top: 3px
+    font-size: 11px
+    line-height: 1.4
+    opacity: .75
+    span, small
+        opacity: 1
+        font-size: inherit
 
 .selectionIcon
     display: flex
@@ -773,8 +789,8 @@ input.searchInput
         overflow-wrap: anywhere
 
 .selectionArrow
+    display: inline-flex
     flex-shrink: 0
-    transition: transform .2s ease
 
 .categoryFilterTitle
     margin-bottom: 8px
