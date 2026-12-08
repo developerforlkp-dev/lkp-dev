@@ -403,6 +403,26 @@ const ExperienceProduct = () => {
   const [desktopReviewsModalOpen, setDesktopReviewsModalOpen] = useState(false);
   const [flowTab, setFlowTab] = useState("itinerary");
   const [narrativeExpanded, setNarrativeExpanded] = useState(false);
+  const narrativeTextRef = useRef(null);
+  const [narrativeOverflows, setNarrativeOverflows] = useState(false);
+  useEffect(() => {
+    const element = narrativeTextRef.current;
+    if (!element) return;
+    let disposed = false;
+    const measure = () => {
+      if (disposed) return;
+      const lineHeight = parseFloat(window.getComputedStyle(element).lineHeight);
+      setNarrativeOverflows(element.scrollHeight > lineHeight * 3 + 1);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    document.fonts?.ready.then(measure);
+    return () => {
+      disposed = true;
+      observer.disconnect();
+    };
+  }, [listing, loading]);
   const [overviewExpanded, setOverviewExpanded] = useState(false);
   const [langPopoverOpen, setLangPopoverOpen] = useState(false);
   const [eligibleBookings, setEligibleBookings] = useState([]);
@@ -1245,11 +1265,11 @@ const ExperienceProduct = () => {
                     <h3 style={{ fontSize: "clamp(2.5rem, 4vw, 3.5rem)", fontWeight: 700, color: FG, lineHeight: 1.1, marginBottom: "24px", fontFamily: '"Cormorant Garamond", "Playfair Display", serif', letterSpacing: "-0.02em" }}>
                       Your Journey Begins
                     </h3>
-                    <div style={{ position: "relative", maxHeight: narrativeExpanded ? "none" : "80px", overflow: "hidden" }}>
-                      <p style={{ color: M, fontSize: "16px", lineHeight: "1.7", margin: 0, fontWeight: 400, fontFamily: '"Inter", sans-serif' }}>
+                    <div id="experience-narrative" style={{ position: "relative", maxHeight: narrativeExpanded || !narrativeOverflows ? "none" : "81.6px", overflow: "hidden" }}>
+                      <p ref={narrativeTextRef} style={{ color: M, fontSize: "16px", lineHeight: "1.7", margin: 0, fontWeight: 400, fontFamily: '"Inter", sans-serif' }}>
                         {description}
                       </p>
-                      {!narrativeExpanded && (
+                      {narrativeOverflows && !narrativeExpanded && (
                         <div style={{
                           position: "absolute",
                           bottom: 0,
@@ -1261,7 +1281,9 @@ const ExperienceProduct = () => {
                       )}
                     </div>
                   </div>
-                  <button
+                  {narrativeOverflows && <button
+                    aria-expanded={narrativeExpanded}
+                    aria-controls="experience-narrative"
                     onClick={() => setNarrativeExpanded(!narrativeExpanded)}
                     style={{
                       background: "none",
@@ -1281,7 +1303,7 @@ const ExperienceProduct = () => {
                   >
                     {narrativeExpanded ? "Read Less" : "Read More"}
                     <span style={{ fontSize: "18px", lineHeight: 1 }}>&rarr;</span>
-                  </button>
+                  </button>}
                 </div>
               </div>
 
