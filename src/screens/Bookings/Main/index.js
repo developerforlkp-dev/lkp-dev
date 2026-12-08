@@ -74,37 +74,10 @@ const joinLocationParts = (...parts) => {
     .join(", ");
 };
 
-// Location fields differ between experiences, stays and the order summary API.
-// Keep the card resolver in one place so valid location data does not fall back
-// to "Location TBD" just because a listing uses district/cityArea/fullAddress.
+// Booking cards display only the district and state supplied by the API.
 const resolveListingLocation = (data) => {
   if (!data || typeof data !== "object") return "";
-
-  const directLocation = [
-    data.meetingAddress,
-    data.fullAddress,
-    data.address,
-    data.meetingLocationName,
-    data.locationName,
-    data.location,
-  ]
-    .map(getLocationText)
-    .find(Boolean);
-
-  return directLocation || joinLocationParts(
-    data.cityArea,
-    data.meetingCity,
-    data.city,
-    data.locationCity,
-    data.town,
-    data.meetingDistrict,
-    data.district,
-    data.meetingState,
-    data.state,
-    data.province,
-    data.region,
-    data.country
-  );
+  return joinLocationParts(data.district, data.state);
 };
 
 const getCancellationReasonText = (reason) =>
