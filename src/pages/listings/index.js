@@ -14,7 +14,7 @@ import Dropdown from "../../components/Dropdown";
 import InlineDatePicker from "../../components/InlineDatePicker";
 import GuestPicker from "../../components/GuestPicker";
 import { getBusinessInterestFilters } from "../../utils/api";
-import { Compass, Ticket, Home, Utensils, MapPin, X } from "lucide-react";
+import { Compass, Ticket, Home, Utensils, MapPin, X, ChevronDown } from "lucide-react";
 import Loader from "../../components/Loader";
 import TravelJourneyIllustration from "../../components/TravelJourneyIllustration";
 
@@ -711,7 +711,7 @@ const Listings = () => {
     });
   };
 
-  const displayCategoryTitle = useMemo(() => {
+  const displayCategoryLabels = useMemo(() => {
     const selections = getCategorySelections(filters.apiCategoryFilter);
     const groups = { "Primary Category": "primaryCategories", "Sub Category": "secondaryCategories", Tags: "tags", "Special Labels": "specialLabels" };
     return selections.map((selection) => {
@@ -719,8 +719,12 @@ const Listings = () => {
       const found = options.find((option) => String(option.id ?? option.name ?? option) === String(selection.value));
       const label = found?.name || (typeof found === "string" ? found : selection.label);
       return !businessInterestFilters && /^\d+$/.test(label) ? null : label;
-    }).filter(Boolean).join(", ");
+    }).filter(Boolean);
   }, [filters.apiCategoryFilter, businessInterestFilters]);
+  const displayCategoryTitle = displayCategoryLabels.join(", ");
+  const locationSelection = getCategorySelections(filters.apiCategoryFilter).some(
+    (selection) => /district|location/i.test(selection.categoryType)
+  );
 
   return (
     <div className={cn("section", styles.section)}>
@@ -1060,9 +1064,25 @@ const Listings = () => {
             {/* Main Content Area */}
             <main className={styles.main}>
               {displayCategoryTitle && (
+                <React.Fragment key={displayCategoryTitle}>
                 <div className={styles.categoryFilterTitle}>
                   Filtered by category: {displayCategoryTitle}
                 </div>
+                <details className={styles.mobileSelectionCard}>
+                  <summary>
+                    <span className={styles.selectionIcon}><MapPin size={20} aria-hidden="true" /></span>
+                    <span className={styles.selectionCopy}>
+                      <strong>Filtered by category</strong>
+                      <span>{displayCategoryLabels.slice(0, 3).join(", ")}</span>
+                      {displayCategoryLabels.length > 3 && (
+                        <small>+ {displayCategoryLabels.length - 3} more {locationSelection ? "districts" : "selections"}</small>
+                      )}
+                    </span>
+                    <ChevronDown className={styles.selectionArrow} size={18} aria-hidden="true" />
+                  </summary>
+                  <div className={styles.expandedSelections}>{displayCategoryLabels.join(", ")}</div>
+                </details>
+                </React.Fragment>
               )}
 
               {/* Results Toolbar */}
