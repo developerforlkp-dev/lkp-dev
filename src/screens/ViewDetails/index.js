@@ -8,6 +8,8 @@ import { getListing, getOrderDetails, getEventOrderDetails, getEventDetails, sub
 import { getInitializePaymentErrorMessage, initializePendingOrderPayment, isAuthOrTokenError, isExpiredHold } from "../../utils/paymentSession";
 import Rating from "../../components/Rating";
 import Modal from "../../components/Modal";
+import paymentStyles from "../../components/Modal/PaymentDetails.module.sass";
+import PaymentTimeRows from "../../components/Modal/PaymentTimeRows";
 import html2pdf from "html2pdf.js";
 import LoadingSkeleton from "../../components/LoadingSkeleton";
 import { BookingSystem as ReBookingSystem } from "../../components/JUI/ReBookingSystem";
@@ -4410,56 +4412,43 @@ const ViewDetails = () => {
         onClose={() => {
           if (!isConfirmingBooking) setConfirmPayModalVisible(false);
         }}
-        outerClassName={styles.cancelModalOuter}
+        outerClassName={cn(styles.cancelModalOuter, paymentStyles.outer)}
+        scrollableClassName={paymentStyles.body}
       >
-        <div className={styles.cancelModalContent} style={{ maxHeight: "90vh", display: "flex", flexDirection: "column", overflow: "hidden" }}>
-          <div className={styles.cancelModalHeader} style={{ flexShrink: 0, padding: "32px 32px 16px", borderBottom: '1px solid #E6E8EC' }}>
+        <div className={cn(styles.cancelModalContent, paymentStyles.content)}>
+          <div className={cn(paymentStyles.header, paymentStyles.detailsHeader)}>
             <h2 className={styles.cancelModalTitle}>Continue to Payment</h2>
             <p className={styles.cancelModalDescription}>
               Please select how you would like to pay for your booking.
             </p>
           </div>
 
-          <div className={styles.cancelModalBody} style={{ flex: "1 1 auto", overflowY: "auto", padding: "16px 32px" }}>
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "20px",
-              textAlign: "left"
-            }}>
+          <div className={cn(paymentStyles.body, paymentStyles.detailsBody)} role="region" aria-label="Booking and price details" tabIndex={0}>
+            <div className={paymentStyles.cards}>
               {/* Left Column: Booking Summary */}
-              <div style={{
-                background: "rgba(244, 245, 246, 0.03)",
-                borderRadius: "12px",
-                padding: "16px",
-                border: "1px solid rgba(226, 232, 240, 0.08)",
-                display: "flex",
-                flexDirection: "column",
-                gap: "12px"
-              }}>
-                <h3 style={{ fontSize: "16px", fontWeight: "600", borderBottom: "1px solid rgba(226, 232, 240, 0.08)", paddingBottom: "8px", margin: 0 }}>
+              <div className={paymentStyles.card}>
+                <h3 className={paymentStyles.cardTitle}>
                   Booking Summary
                 </h3>
-                <div style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "14px" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", gap: "12px" }}>
-                    <span style={{ color: "#777E90" }}>{booking?.stayData || booking?.originalData?.stayId ? "Stay / Hotel:" : "Experience:"}</span>
-                    <span style={{ fontWeight: "500", textAlign: "right" }}>{booking?.stayData?.propertyName || booking?.listingData?.title || booking?.title || "Booking"}</span>
+                <div className={paymentStyles.summaryRows}>
+                  <div className={paymentStyles.row}>
+                    <span className={paymentStyles.label}>{booking?.stayData || booking?.originalData?.stayId ? "Stay / Hotel:" : "Experience:"}</span>
+                    <span>{booking?.stayData?.propertyName || booking?.listingData?.title || booking?.title || "Booking"}</span>
                   </div>
-                  <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <span style={{ color: "#777E90" }}>Date:</span>
-                    <span style={{ fontWeight: "500" }}>{booking?.reservationDate || booking?.startDate || booking?.bookingDate || booking?.originalData?.bookingDate || booking?.originalData?.checkInDate || booking?.originalData?.startDate}</span>
+                  <div className={paymentStyles.row}>
+                    <span className={paymentStyles.label}>Date:</span>
+                    <span>{booking?.reservationDate || booking?.startDate || booking?.bookingDate || booking?.originalData?.bookingDate || booking?.originalData?.checkInDate || booking?.originalData?.startDate}</span>
                   </div>
-                  <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <span style={{ color: "#777E90" }}>Time Slot:</span>
-                    <span style={{ fontWeight: "500" }}>
-                      {booking?.startTime && booking?.endTime
-                        ? `${booking.startTime} - ${booking.endTime}`
-                        : (booking?.startTime || booking?.endTime || (booking?.originalData?.timeSlotStartTime ? `${booking?.originalData?.timeSlotStartTime} - ${booking?.originalData?.timeSlotEndTime || ''}` : null) || booking?.bookingTime || "Confirmed Slot")}
-                    </span>
-                  </div>
-                  <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <span style={{ color: "#777E90" }}>Guests:</span>
-                    <span style={{ fontWeight: "500" }}>
+                  <PaymentTimeRows
+                    booking={booking}
+                    order={booking?.originalData}
+                    slot={booking?.startTime && booking?.endTime
+                      ? `${booking.startTime} - ${booking.endTime}`
+                      : (booking?.startTime || booking?.endTime || (booking?.originalData?.timeSlotStartTime ? `${booking?.originalData?.timeSlotStartTime} - ${booking?.originalData?.timeSlotEndTime || ''}` : null) || booking?.bookingTime || "Confirmed Slot")}
+                  />
+                  <div className={paymentStyles.row}>
+                    <span className={paymentStyles.label}>Guests:</span>
+                    <span>
                       {(() => {
                         const adults = Math.max(
                           booking?.adultsCount || 0,
@@ -4484,24 +4473,15 @@ const ViewDetails = () => {
               </div>
 
               {/* Right Column: Price Details */}
-              <div style={{
-                background: "rgba(244, 245, 246, 0.03)",
-                borderRadius: "12px",
-                padding: "16px",
-                border: "1px solid rgba(226, 232, 240, 0.08)",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                gap: "16px"
-              }}>
+              <div className={cn(paymentStyles.card, paymentStyles.priceCard)}>
                 <div>
-                  <h3 style={{ fontSize: "16px", fontWeight: "600", borderBottom: "1px solid rgba(226, 232, 240, 0.08)", paddingBottom: "8px", margin: 0, marginBottom: "12px" }}>
+                  <h3 className={paymentStyles.cardTitle}>
                     Price Details
                   </h3>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px" }}>
+                  <div className={paymentStyles.priceRows}>
                     {/* Base Price */}
-                    <div style={{ display: "flex", justifyContent: "space-between" }}>
-                      <span style={{ color: "#777E90" }}>Base Price:</span>
+                    <div className={paymentStyles.row}>
+                      <span className={paymentStyles.label}>Base Price</span>
                       <span>{booking?.pricing?.basePrice || formatMoney(booking?.originalData?.basePrice, booking?.originalData?.currency)}</span>
                     </div>
 
@@ -4512,14 +4492,14 @@ const ViewDetails = () => {
                         return (
                           <>
                             {addons.map((addon, idx) => (
-                              <div key={idx} style={{ display: "flex", justifyContent: "space-between", paddingLeft: "8px", fontSize: "12px", fontStyle: "italic" }}>
-                                <span style={{ color: "#777E90" }}>+ {addon.addonName || addon.name} (x{addon.quantity || 1})</span>
+                              <div key={idx} className={cn(paymentStyles.row, paymentStyles.addOn)}>
+                                <span className={paymentStyles.label}>+ {addon.addonName || addon.name} (x{addon.quantity || 1})</span>
                                 <span>{formatMoney((parseFloat(addon.addonPrice || addon.price || addon.totalPrice || 0) * (addon.quantity || 1)), booking?.originalData?.currency)}</span>
                               </div>
                             ))}
                             {(booking?.pricing?.addonsTotal || (booking?.originalData?.addonsTotal && parseFloat(booking.originalData.addonsTotal) > 0)) && (
-                              <div style={{ display: "flex", justifyContent: "space-between" }}>
-                                <span style={{ color: "#777E90" }}>Add-ons Total:</span>
+                              <div className={paymentStyles.row}>
+                                <span className={paymentStyles.label}>Add-ons Total</span>
                                 <span>{booking?.pricing?.addonsTotal || formatMoney(booking?.originalData?.addonsTotal, booking?.originalData?.currency)}</span>
                               </div>
                             )}
@@ -4531,24 +4511,24 @@ const ViewDetails = () => {
 
                     {/* Subtotal */}
                     {(booking?.pricing?.subtotal || booking?.originalData?.subtotal) && (
-                      <div style={{ display: "flex", justifyContent: "space-between" }}>
-                        <span style={{ color: "#777E90" }}>Subtotal:</span>
+                      <div className={paymentStyles.row}>
+                        <span className={paymentStyles.label}>Subtotal</span>
                         <span>{booking?.pricing?.subtotal || formatMoney(booking?.originalData?.subtotal, booking?.originalData?.currency)}</span>
                       </div>
                     )}
 
                     {/* Discounts */}
                     {(booking?.pricing?.discountAmount || (booking?.originalData?.discountAmount && parseFloat(booking.originalData.discountAmount) > 0)) && (
-                      <div style={{ display: "flex", justifyContent: "space-between", color: "#0097B2" }}>
-                        <span>Discount:</span>
+                      <div className={cn(paymentStyles.row, paymentStyles.discount)}>
+                        <span>Discount</span>
                         <span>-{booking?.pricing?.discountAmount || formatMoney(booking?.originalData?.discountAmount, booking?.originalData?.currency)}</span>
                       </div>
                     )}
 
                     {/* Taxes */}
                     {(booking?.pricing?.taxAmount || (booking?.originalData?.taxAmount && parseFloat(booking.originalData.taxAmount) > 0)) && (
-                      <div style={{ display: "flex", justifyContent: "space-between" }}>
-                        <span style={{ color: "#777E90" }}>Taxes:</span>
+                      <div className={paymentStyles.row}>
+                        <span className={paymentStyles.label}>Taxes</span>
                         <span>{booking?.pricing?.taxAmount || formatMoney(booking?.originalData?.taxAmount, booking?.originalData?.currency)}</span>
                       </div>
                     )}
@@ -4556,34 +4536,32 @@ const ViewDetails = () => {
                 </div>
 
                 {/* Total Payable */}
-                <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid rgba(226, 232, 240, 0.08)", paddingTop: "8px", fontSize: "16px", fontWeight: "600", margin: 0 }}>
-                  <span>{(booking?.originalData?.orderStatus === "PENDING" || booking?.status === "Pending") ? "Amount Payable:" : "Total Amount:"}</span>
-                  <span style={{ color: "#0097B2" }}>{booking?.pricing?.total || formatMoney(booking?.originalData?.totalPrice || booking?.originalData?.finalAmount || booking?.originalData?.payableAmount, booking?.originalData?.currency)}</span>
+                <div className={cn(paymentStyles.row, paymentStyles.total)}>
+                  <span>{(booking?.originalData?.orderStatus === "PENDING" || booking?.status === "Pending") ? "Amount Payable" : "Total Amount"}</span>
+                  <span>{booking?.pricing?.total || formatMoney(booking?.originalData?.totalPrice || booking?.originalData?.finalAmount || booking?.originalData?.payableAmount, booking?.originalData?.currency)}</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className={styles.cancelModalFooter} style={{ flexShrink: 0, padding: "24px 32px", borderTop: '1px solid #E6E8EC', display: "flex", gap: "16px", justifyContent: "flex-end", margin: 0 }}>
+          <div className={cn(paymentStyles.footer, paymentStyles.detailsFooter)}>
             <button
               type="button"
-              className={cn("button-stroke")}
-              style={{ flex: 1, borderRadius: "24px", padding: "12px 24px", height: "48px" }}
-              onClick={() => setConfirmPayModalVisible(false)}
-              disabled={isConfirmingBooking}
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              className={cn("button")}
-              style={{ flex: 1, borderRadius: "24px", padding: "12px 24px", height: "48px", backgroundColor: "#0097B2", color: "white", border: "none" }}
+              className={cn("button", paymentStyles.button, paymentStyles.payButton)}
               onClick={async () => {
                 await openRazorpayForBooking();
               }}
               disabled={isConfirmingBooking}
             >
               {isConfirmingBooking ? "Initializing..." : "Pay Now"}
+            </button>
+            <button
+              type="button"
+              className={cn("button-stroke", paymentStyles.button, paymentStyles.cancelButton)}
+              onClick={() => setConfirmPayModalVisible(false)}
+              disabled={isConfirmingBooking}
+            >
+              Cancel
             </button>
           </div>
         </div>

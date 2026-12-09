@@ -6,7 +6,7 @@ import cn from "classnames";
 import styles from "./Modal.module.sass";
 import Icon from "../Icon";
 
-const Modal = ({ outerClassName, visible, onClose, children }) => {
+const Modal = ({ outerClassName, scrollableClassName, visible, onClose, children }) => {
   const escFunction = useCallback(
     (e) => {
       if (e.keyCode === 27) {
@@ -26,7 +26,9 @@ const Modal = ({ outerClassName, visible, onClose, children }) => {
   const scrollRef = useRef(null);
 
   useEffect(() => {
-    const targetElement = scrollRef.current;
+    const overlay = scrollRef.current;
+    const scrollableContent = scrollableClassName && overlay?.getElementsByClassName(scrollableClassName)[0];
+    const targetElement = scrollableContent || overlay;
     if (visible && targetElement) {
       disableBodyScroll(targetElement);
     }
@@ -35,7 +37,7 @@ const Modal = ({ outerClassName, visible, onClose, children }) => {
         enableBodyScroll(targetElement);
       }
     };
-  }, [visible]);
+  }, [scrollableClassName, visible]);
 
   return createPortal(
     visible && (
