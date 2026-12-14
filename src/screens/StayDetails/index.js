@@ -1,4 +1,5 @@
 import { getInstagramReelUrls } from "../../utils/socialMedia";
+import AddonPhotos from "../../components/AddonPhotos";
 import React, { useEffect, useState, useMemo, createContext, useContext, useRef, useCallback } from "react";
 import ReactDOM from "react-dom";
 import { useLocation, useHistory, Link } from "react-router-dom";
@@ -3410,14 +3411,6 @@ const StayDetails = () => {
                       const addon = item.addon || item;
                       const addonId = addon.addonId || item.assignmentId || addon.id || item.id;
                       const pricingType = addon.pricingType || item.pricingType || (addon.priceType === "per_booking" ? "Group" : "Individual");
-                      const addonImages = [...new Set([
-                        ...(Array.isArray(addon.imageUrls) ? addon.imageUrls : []),
-                        addon.imageUrl,
-                        addon.image,
-                        ...(Array.isArray(item.imageUrls) ? item.imageUrls : []),
-                        item.imageUrl,
-                        item.image
-                      ].map(fixImageUrl).filter(Boolean))];
 
                       return (
                         <motion.div
@@ -3444,24 +3437,9 @@ const StayDetails = () => {
                         >
                           {/* Left side: Image */}
                           <div style={{ width: isMobile ? "64px" : "160px", minHeight: isMobile ? "64px" : "160px", alignSelf: "stretch", margin: isMobile ? "16px 0 16px 16px" : 0, borderRadius: isMobile ? "8px" : 0, flexShrink: 0, overflow: "hidden", background: W, position: "relative" }}>
-                            {addonImages.length ? (
-                              <div style={{ display: "flex", position: "absolute", inset: 0, overflowX: "auto", scrollSnapType: "x mandatory", scrollbarWidth: "none" }}>
-                                {addonImages.map((imageUrl, imageIndex) => (
-                                  <img
-                                    key={`${imageUrl}-${imageIndex}`}
-                                    src={imageUrl}
-                                    style={{ flex: "0 0 100%", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", scrollSnapAlign: "start" }}
-                                    alt={`${addon.title || addon.name || "Add-on"} ${imageIndex + 1}`}
-                                    loading="lazy"
-                                    onError={(e) => { e.currentTarget.style.display = "none"; }}
-                                  />
-                                ))}
-                              </div>
-                            ) : (
-                              <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: `${A}08` }}>
+                            <AddonPhotos item={item} formatImage={fixImageUrl} style={{ position: "absolute", inset: 0 }} fallback={<div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: `${A}08` }}>
                                 <Plus size={24} color={A} />
-                              </div>
-                            )}
+                              </div>} />
                           </div>
 
                           {/* Right side: Content */}

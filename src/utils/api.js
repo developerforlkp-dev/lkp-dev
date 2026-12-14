@@ -1918,9 +1918,10 @@ export const submitOrderReview = async (orderId, reviewData, requestConfig = {})
       throw new Error("rating is required in reviewData");
     }
 
-    // Ensure orderId is a number
-    const orderIdNum = Number(orderId);
-    if (isNaN(orderIdNum) || orderIdNum <= 0) {
+    const orderRef = String(orderId).trim();
+    const numericOrderId = Number(orderRef);
+    const isDisplayOrderId = /^LKP-\d{8}-\d{2,}$/i.test(orderRef);
+    if (!isDisplayOrderId && (!/^\d+$/.test(orderRef) || !Number.isSafeInteger(numericOrderId) || numericOrderId <= 0)) {
       throw new Error("Invalid orderId");
     }
 
@@ -1933,7 +1934,7 @@ export const submitOrderReview = async (orderId, reviewData, requestConfig = {})
     // Use the new /reviews endpoint with the specified request body format
     // Include listingId and customerId if provided (backend may require them)
     const requestBody = {
-      orderId: orderIdNum,
+      orderId: isDisplayOrderId ? orderRef : numericOrderId,
       rating: rating,
       comment: reviewData.comment || "",
     };

@@ -1,4 +1,5 @@
 import { getInstagramReelUrls } from "../../../utils/socialMedia";
+import AddonPhotos from "../../../components/AddonPhotos";
 import React, { useState, useEffect, useMemo, createContext, useContext, useRef } from "react";
 import { Link, useLocation, useHistory } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValue, useSpring, useInView, animate } from "framer-motion";
@@ -4308,7 +4309,6 @@ function EventDetailsContent({ eventId }) {
                   const addon = item.addon || item;
                   const addonId = addon.addonId || addon.id;
                   const pricingType = addon.pricingType || (addon.priceType === "per_booking" ? "Group" : "Individual");
-                  const addonImg = addon.imageUrl || (addon.imageUrls && addon.imageUrls[0]) || addon.image;
                   const isSelected = selectedAddOns.find(a => (a.addonId || a.id) === addonId);
                   const price = addon.price || addon.addonPrice || addon.amount || 0;
                   const addonName = addon.title || addon.name || addon.addonName || `Add-on ${i + 1}`;
@@ -4316,14 +4316,7 @@ function EventDetailsContent({ eventId }) {
 
                   return (
                     <div key={i} className="mob-addon-card" style={{ borderColor: isSelected ? A : B, background: theme === 'dark' ? "#111" : W }}>
-                      {addonImg && (
-                        <img
-                          className="mob-addon-img"
-                          src={formatImageUrl(addonImg)}
-                          alt={addonName}
-                          loading="lazy"
-                        />
-                      )}
+                      <AddonPhotos item={item} formatImage={formatImageUrl} name={addonName} className="mob-addon-img" style={{ width: 72, height: 72, flexShrink: 0 }} />
                       <div className="mob-addon-info">
                         <p className="mob-addon-name" style={{ color: FG }}>{addonName}</p>
                         <p className="mob-addon-price" style={{ color: A }}>
@@ -4481,14 +4474,6 @@ function EventDetailsContent({ eventId }) {
                         const addon = item.addon || item;
                         const addonId = addon.addonId || addon.id;
                         const pricingType = addon.pricingType || (addon.priceType === "per_booking" ? "Group" : "Individual");
-                        const addonImages = [...new Set([
-                          ...(Array.isArray(addon.imageUrls) ? addon.imageUrls : []),
-                          addon.imageUrl,
-                          addon.image,
-                          ...(Array.isArray(item.imageUrls) ? item.imageUrls : []),
-                          item.imageUrl,
-                          item.image
-                        ].map(formatImageUrl).filter(Boolean))];
                         const isSelected = selectedAddOns.some(a => (a.addonId || a.id) === addonId);
 
                         return (
@@ -4516,24 +4501,9 @@ function EventDetailsContent({ eventId }) {
                           >
                             {/* Left side: ONLY image */}
                             <div style={{ width: "160px", minHeight: "160px", alignSelf: "stretch", flexShrink: 0, overflow: "hidden", background: W, position: "relative" }}>
-                              {addonImages.length ? (
-                                <div style={{ display: "flex", position: "absolute", inset: 0, overflowX: "auto", scrollSnapType: "x mandatory", scrollbarWidth: "none" }}>
-                                  {addonImages.map((imageUrl, imageIndex) => (
-                                    <img
-                                      key={`${imageUrl}-${imageIndex}`}
-                                      src={imageUrl}
-                                      style={{ flex: "0 0 100%", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", scrollSnapAlign: "start" }}
-                                      alt={`${addon.title || "Add-on"} ${imageIndex + 1}`}
-                                      loading="lazy"
-                                      onError={(e) => { e.currentTarget.style.display = "none"; }}
-                                    />
-                                  ))}
-                                </div>
-                              ) : (
-                                <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: AL }}>
+                              <AddonPhotos item={item} formatImage={formatImageUrl} style={{ position: "absolute", inset: 0 }} fallback={<div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: AL }}>
                                   <Plus size={24} color={A} />
-                                </div>
-                              )}
+                                </div>} />
                             </div>
 
                             {/* Right side: Content info columns */}

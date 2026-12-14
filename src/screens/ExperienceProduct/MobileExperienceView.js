@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "../../components/JUI/Theme";
 import FullScreenImage from "../../components/FullScreenImage";
+import AddonPhotos from "../../components/AddonPhotos";
 import ItineraryDetailModal, {
   getItineraryStepDescription,
   getItineraryStepImage,
@@ -142,9 +143,6 @@ export default function MobileExperienceView({
   const [photoIndex, setPhotoIndex] = useState(0);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [itineraryStepIndex, setItineraryStepIndex] = useState(null);
-  const [addonPhotoVisible, setAddonPhotoVisible] = useState(false);
-  const [selectedAddonImages, setSelectedAddonImages] = useState([]);
-  const [addonPhotoIndex, setAddonPhotoIndex] = useState(0);
   const [reviewsModalOpen, setReviewsModalOpen] = useState(false);
 
   /* ── footer visibility handler ── */
@@ -610,34 +608,13 @@ export default function MobileExperienceView({
               const addon = addonItem.addon || addonItem;
               const addonId = addon.addonId || addon.id;
               const selected = selectedAddOns.find(a => (a.addonId || a.id) === addonId || (a.addon?.addonId || a.addon?.id) === addonId);
-              const addonImages = [...new Set([
-                ...(Array.isArray(addon.imageUrls) ? addon.imageUrls : []),
-                addon.imageUrl,
-                addon.image,
-                ...(Array.isArray(addonItem.imageUrls) ? addonItem.imageUrls : []),
-                addonItem.imageUrl,
-                addonItem.image
-              ].map(fmt).filter(Boolean))];
-              const addonImg = addonImages[0];
               const price = addon.price || addon.addonPrice || addon.amount || 0;
               const addonName = addon.title || addon.name || addon.addonName || `Add-on ${i + 1}`;
               const isGroupAddon = addon.pricingType === "Group" || addon.priceType === "per_booking";
 
               return (
                 <div key={i} className="mob-addon-card" style={{ borderColor: selected ? A : B, background: isDark ? "#111" : W }}>
-                  {addonImages.length > 0 && (
-                    <img
-                      className="mob-addon-img"
-                      src={addonImg}
-                      alt={addonName}
-                      loading="lazy"
-                      onClick={() => {
-                        setSelectedAddonImages(addonImages);
-                        setAddonPhotoIndex(0);
-                        setAddonPhotoVisible(true);
-                      }}
-                    />
-                  )}
+                  <AddonPhotos item={addonItem} formatImage={fmt} name={addonName} className="mob-addon-img" style={{ width: 72, height: 72, flexShrink: 0 }} />
                   <div className="mob-addon-info">
                     <p className="mob-addon-name" style={{ color: FG }}>{addonName}</p>
                     <p className="mob-addon-price" style={{ color: A }}>
@@ -1301,15 +1278,6 @@ export default function MobileExperienceView({
             currentIndex={photoIndex}
             onNavigate={setPhotoIndex}
             onClose={() => setPhotoVisible(false)}
-          />
-        )}
-        {addonPhotoVisible && selectedAddonImages.length > 0 && (
-          <FullScreenImage
-            src={selectedAddonImages[addonPhotoIndex]}
-            items={selectedAddonImages}
-            currentIndex={addonPhotoIndex}
-            onNavigate={setAddonPhotoIndex}
-            onClose={() => setAddonPhotoVisible(false)}
           />
         )}
         {reviewsModalOpen && (

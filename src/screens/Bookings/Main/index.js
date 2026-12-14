@@ -1107,7 +1107,7 @@ const getAllowedActionsForTab = (tabId, booking, orderIdsEligibleForReview) => {
   } else if (tabId === "completed") {
     actions = actions.filter((a) => {
       if (a.label !== "Leave review") return true;
-      return orderIdsEligibleForReview.has(booking.orderId) && isPastStayCheckOutTime(booking);
+      return orderIdsEligibleForReview.has(String(booking.orderId)) && isPastStayCheckOutTime(booking);
     });
   }
 
@@ -1807,7 +1807,7 @@ const Main = ({
         const eligibleData = await getEligibleBookings();
         const eligibleList = Array.isArray(eligibleData) ? eligibleData : [];
         const eligibleIds = new Set(
-          eligibleList.map((o) => (o.orderId != null ? Number(o.orderId) : null)).filter(Boolean)
+          eligibleList.map((o) => (o.orderId != null ? String(o.orderId) : null)).filter(Boolean)
         );
         setOrderIdsEligibleForReview(eligibleIds);
         //console.log("✅ Fetched review eligibility on mount:", eligibleIds.size, "orders");
@@ -2121,7 +2121,7 @@ const Main = ({
         // Eligible bookings = completed orders without reviews; show "Leave review" for these orderIds
         const eligibleList = Array.isArray(eligibleData) ? eligibleData : [];
         const eligibleIds = new Set(
-          eligibleList.map((o) => (o.orderId != null ? Number(o.orderId) : null)).filter(Boolean)
+          eligibleList.map((o) => (o.orderId != null ? String(o.orderId) : null)).filter(Boolean)
         );
         setOrderIdsEligibleForReview(eligibleIds);
       } catch (error) {
@@ -2393,7 +2393,7 @@ const Main = ({
       // Update eligibility immediately
       setOrderIdsEligibleForReview((prev) => {
         const next = new Set(prev);
-        next.delete(bookingToReview.orderId);
+        next.delete(String(bookingToReview.orderId));
         return next;
       });
 
@@ -2445,7 +2445,7 @@ const Main = ({
         setReviewError("You've already reviewed this order.");
         setOrderIdsEligibleForReview((prev) => {
           const next = new Set(prev);
-          next.delete(bookingToReview.orderId);
+          next.delete(String(bookingToReview.orderId));
           return next;
         });
       } else {

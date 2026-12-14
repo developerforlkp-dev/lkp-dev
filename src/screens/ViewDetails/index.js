@@ -1384,7 +1384,7 @@ const ViewDetails = () => {
     String(booking?.originalData?.orderStatus || "").toUpperCase() === "COMPLETED" ||
     booking?.status === "Completed" ||
     booking?.statusTone === "completed";
-  const canLeaveReview = booking?.orderId != null && orderIdsEligibleForReview.has(Number(booking.orderId));
+  const canLeaveReview = booking?.orderId != null && orderIdsEligibleForReview.has(String(booking.orderId));
 
   const receiptViewModel = useMemo(() => {
     if (!booking) return null;
@@ -3085,7 +3085,7 @@ const ViewDetails = () => {
         const eligibleList = Array.isArray(eligibleData) ? eligibleData : [];
         const eligibleIds = new Set(
           eligibleList
-            .map((item) => (item?.orderId != null ? Number(item.orderId) : null))
+            .map((item) => (item?.orderId != null ? String(item.orderId) : null))
             .filter(Boolean)
         );
         setOrderIdsEligibleForReview(eligibleIds);
@@ -3481,7 +3481,7 @@ const ViewDetails = () => {
 
       setOrderIdsEligibleForReview((prev) => {
         const next = new Set(prev);
-        next.delete(Number(booking.orderId));
+        next.delete(String(booking.orderId));
         return next;
       });
       setReviewSubmitted(true);
@@ -4818,7 +4818,7 @@ const ViewDetails = () => {
                   // Remove from eligible set so button disappears
                   setOrderIdsEligibleForReview((prev) => {
                     const next = new Set(prev);
-                    next.delete(Number(booking.orderId));
+                    next.delete(String(booking.orderId));
                     return next;
                   });
                   setReviewSubmitted(true);
@@ -4832,7 +4832,7 @@ const ViewDetails = () => {
                     setReviewModalError("You've already reviewed this order.");
                     setOrderIdsEligibleForReview((prev) => {
                       const next = new Set(prev);
-                      next.delete(Number(booking.orderId));
+                      next.delete(String(booking.orderId));
                       return next;
                     });
                   } else {
