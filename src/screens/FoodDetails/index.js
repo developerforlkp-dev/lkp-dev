@@ -15,6 +15,7 @@ import { Footer } from "../../components/JUI/Footer";
 import RelatedListingsStrip from "../../components/RelatedListingsStrip";
 import ExperienceReelsCarousel from "../../components/ExperienceReelsCarousel";
 import { getFoodDetails, getHost, getHostContent } from "../../utils/api";
+import LkpQualityIndex from "../../components/LkpQualityIndex";
 import ShareButton from "../../components/ShareButton";
 import Favorite from "../../components/Favorite";
 import Icon from "../../components/Icon";
@@ -1161,6 +1162,47 @@ function FoodRatings({ ratings }) {
   );
 }
 
+function FoodMenuPages({ pages }) {
+  const { tokens: { FG, B, W } } = useTheme();
+  const [activePage, setActivePage] = useState(null);
+  const menuPages = Array.isArray(pages) ? pages.filter(page => page?.url) : [];
+  if (!menuPages.length) return null;
+
+  const images = menuPages.map(page => page.url);
+
+  return (
+    <section aria-labelledby="food-menu-heading" style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 20px", color: FG }}>
+      <h2 id="food-menu-heading" style={{ fontSize: "clamp(24px, 4vw, 36px)", fontWeight: 700, margin: "0 0 16px" }}>Menu</h2>
+      <ol style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(132px, 1fr))", gap: 12, padding: 0, margin: 0, listStyle: "none" }}>
+        {menuPages.map((page, index) => (
+          <li key={page.mediaId}>
+            <button
+              type="button"
+              onClick={() => setActivePage(index)}
+              style={{ width: "100%", padding: 8, background: W, color: FG, border: "1px solid " + B, borderRadius: 12 }}
+            >
+              <img src={page.url} alt="" loading="lazy" style={{ display: "block", width: "100%", height: 164, objectFit: "contain" }} />
+              <span style={{ display: "block", paddingTop: 8 }}>View page {index + 1}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <AnimatePresence>
+        {activePage !== null && images[activePage] && (
+          <FullScreenImage
+            src={images[activePage]}
+            items={images}
+            currentIndex={activePage}
+            onNavigate={setActivePage}
+            onClose={() => setActivePage(null)}
+          />
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
+
+
 function CulinaryNarrative({ food, hostData, hostAvatar }) {
   const { isMobile } = useWindowSize();
   const { tokens } = useTheme();
@@ -1327,7 +1369,7 @@ function SignatureDishesSection({ food }) {
   const { isMobile } = useWindowSize();
   const { tokens: { A, FG, B, W, S }, theme } = useTheme();
 
-  const dishes = food?.signatureDishes;
+  const dishes = food?.signatureDishDetails ?? food?.signatureDishes;
   if (!dishes || !Array.isArray(dishes) || dishes.length === 0) return null;
 
   return (
@@ -1346,7 +1388,9 @@ function SignatureDishesSection({ food }) {
           gap: 20
         }}>
           {dishes.map((dish, idx) => {
-            const name = typeof dish === 'string' ? dish : dish.name || dish.title;
+            const name = typeof dish === 'string' ? dish : dish?.title || dish?.name;
+            const imageUrl = dish?.imageUrl;
+            const description = dish?.description;
             if (!name) return null;
 
             return (
@@ -1355,10 +1399,9 @@ function SignatureDishesSection({ food }) {
                   background: S,
                   borderRadius: 16,
                   border: `1px solid ${B}`,
-                  padding: "20px 24px",
+                  overflow: "hidden",
                   display: "flex",
-                  alignItems: "center",
-                  gap: 20,
+                  flexDirection: "column",
                   height: "100%",
                   transition: "transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease",
                   cursor: "default"
@@ -1373,12 +1416,27 @@ function SignatureDishesSection({ food }) {
                   e.currentTarget.style.borderColor = B;
                   e.currentTarget.style.boxShadow = "none";
                 }}>
-                  <div style={{ width: 44, height: 44, borderRadius: "50%", background: theme === 'dark' ? '#1E293B' : '#F0F9FA', display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                    <Sparkles size={20} color={A} fill="transparent" />
+                  {imageUrl && (
+                    <img
+                      src={imageUrl}
+                      alt={name}
+                      loading="lazy"
+                      style={{ display: "block", width: "100%", aspectRatio: "16 / 10", objectFit: "cover" }}
+                    />
+                  )}
+                  <div style={{ display: "flex", alignItems: "flex-start", gap: 16, padding: "20px 24px" }}>
+                    {!imageUrl && (
+                      <div style={{ width: 44, height: 44, borderRadius: "50%", background: theme === 'dark' ? '#1E293B' : '#F0F9FA', display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                        <Sparkles size={20} color={A} fill="transparent" />
+                      </div>
+                    )}
+                    <div style={{ minWidth: 0, overflowWrap: "anywhere" }}>
+                      <h4 style={{ fontSize: 20, fontWeight: 700, color: FG, margin: 0, fontFamily: '"Cormorant Garamond", "Playfair Display", serif', lineHeight: 1.3 }}>
+                        {name}
+                      </h4>
+                      {description && <p style={{ margin: "8px 0 0", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-line", color: FG }}>{description}</p>}
+                    </div>
                   </div>
-                  <h4 style={{ fontSize: 18, fontWeight: 700, color: FG, margin: 0, fontFamily: '"Cormorant Garamond", "Playfair Display", serif', lineHeight: 1.3 }}>
-                    {name}
-                  </h4>
                 </div>
               </Rev>
             );
@@ -2358,8 +2416,10 @@ const FoodDetails = () => {
       {!isMobile && <DetailPageNavPortal activeCategory="food" />}
 
       <CulinaryHero food={food} galleryItems={galleryItems} />
+      <LkpQualityIndex index={food?.lkpQualityIndex} tokens={tokens} />
 
       <CulinaryNarrative food={food} hostData={hostData} hostAvatar={hostAvatar} />
+      <FoodMenuPages pages={food?.menuPages} />
 
       {/* TAGS MARQUEE SECTION */}
       {(() => {
