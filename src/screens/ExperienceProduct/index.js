@@ -46,6 +46,7 @@ import Favorite from "../../components/Favorite";
 import DetailPageNavPortal from "../../components/DetailPageNavPortal";
 import useIsMobile from "../../hooks/useIsMobile";
 import MobileExperienceView from "./MobileExperienceView";
+import { getGuestRequirementItems } from "./guestRequirements";
 import CuratedContent from "../../components/CuratedContent";
 import ExperienceReelsCarousel from "../../components/ExperienceReelsCarousel";
 import { isDirectBookingPathOrState } from "../../utils/directBooking";
@@ -3597,8 +3598,7 @@ function ExperiencePolicies({ listing, isDirectBooking = false }) {
   const { theme, tokens: { FG, W, B, A, M, BG } } = useTheme();
 
   const policies = useMemo(() => {
-    const expItems = [];
-    const guestItems = [];
+    const guestItems = getGuestRequirementItems(listing?.guestRequirements);
     const cancelItems = [];
     const experienceRuleItems = [];
 
@@ -3632,20 +3632,6 @@ function ExperiencePolicies({ listing, isDirectBooking = false }) {
       }
     }
 
-    if (Array.isArray(listing?.guestRequirements)) {
-      listing.guestRequirements.forEach((req, i) => {
-        const title = req.setting?.title || "Requirement";
-        const body = req.setting?.description || null;
-        const item = { id: i, title, body, questions: req.questions };
-
-        if (title.toLowerCase().includes("rule") || title.toLowerCase().includes("guideline") || title.toLowerCase().includes("experience")) {
-          expItems.push(item);
-        } else {
-          guestItems.push(item);
-        }
-      });
-    }
-
     if (!isDirectBooking && (listing?.cancellationPolicySummary || listing?.cancellationPolicyText || listing?.cancellationPolicy)) {
       let rawPolicy = listing.cancellationPolicySummary || listing.cancellationPolicyText || listing.cancellationPolicy;
       if (rawPolicy && typeof rawPolicy === "string" && rawPolicy.toLowerCase().includes("no refunds are available for cancellations")) {
@@ -3661,8 +3647,6 @@ function ExperiencePolicies({ listing, isDirectBooking = false }) {
     const categories = [];
     if (experienceRuleItems.length > 0) {
       categories.push({ id: 'cat-exp-rules', title: "Experience Rules", items: experienceRuleItems });
-    } else if (expItems.length > 0) {
-      categories.push({ id: 'cat-exp', title: "Experience Rules", items: expItems });
     }
     if (guestItems.length > 0) {
       categories.push({ id: 'cat-guest', title: "Guest Requirements", items: guestItems });

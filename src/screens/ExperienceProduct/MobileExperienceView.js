@@ -25,6 +25,7 @@ import DetailMarquee from "../../components/DetailMarquee";
 import ReviewRatingSummary from "../../components/ReviewRatingSummary";
 import { getShareText } from "../../utils/shareUtils";
 import "./MobileExperienceView.css";
+import { getGuestRequirementItems } from "./guestRequirements";
 
 /* ── helpers (copied from parent to avoid coupling) ── */
 const fmt = (url) => {
@@ -127,6 +128,7 @@ export default function MobileExperienceView({
   const { tokens: { A, FG, M, B, W, BG, S, AL, AH }, theme } = useTheme();
   const isDark = theme === "dark";
   const location = useLocation();
+  const guestItems = getGuestRequirementItems(listing?.guestRequirements);
 
   const queryParams = new URLSearchParams(location.search);
   const initialDateStr = queryParams.get("date");
@@ -837,15 +839,13 @@ export default function MobileExperienceView({
       {/* ╔═══════════════════════════════════╗
           ║        POLICIES SECTION           ║
           ╚═══════════════════════════════════╝ */}
-      {(listing?.guestRequirements?.length > 0 || listing?.cancellationPolicySummary || listing?.cancellationPolicyText || listing?.experienceRules) && (
+      {(guestItems.length > 0 || listing?.foreignersAllowed != null || listing?.ticketPriceApplicableToForeigners != null || listing?.cancellationPolicySummary || listing?.cancellationPolicyText || listing?.experienceRules) && (
         <div className="mob-section" style={{ background: isDark ? BG : W }}>
           <span className="mob-section-eyebrow" style={{ color: A }}>Essential Guidelines</span>
           <h2 className="mob-section-title" style={{ color: FG }}>Things to Keep in Mind</h2>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {(() => {
-              const expItems = [];
-              const guestItems = [];
               const cancelItems = [];
               const experienceRuleItems = [];
 
@@ -876,20 +876,6 @@ export default function MobileExperienceView({
                 if (questionsList.length > 0) {
                   experienceRuleItems.push({ title: null, questions: questionsList });
                 }
-              }
-
-              if (Array.isArray(listing?.guestRequirements)) {
-                listing.guestRequirements.forEach((req) => {
-                  const title = req.setting?.title || "Requirement";
-                  const desc = req.setting?.description || "";
-                  const item = { title, desc, questions: req.questions };
-
-                  if (title.toLowerCase().includes("rule") || title.toLowerCase().includes("guideline") || title.toLowerCase().includes("experience")) {
-                    expItems.push(item);
-                  } else {
-                    guestItems.push(item);
-                  }
-                });
               }
 
               if (!isDirectBooking && (listing?.cancellationPolicySummary || listing?.cancellationPolicyText || listing?.cancellationPolicy)) {
@@ -1010,7 +996,7 @@ export default function MobileExperienceView({
 
               return (
                 <>
-                  {renderAccordion("Experience Rules", experienceRuleItems.length > 0 ? experienceRuleItems : expItems, <ShieldCheck size={16} color={A} />)}
+                  {renderAccordion("Experience Rules", experienceRuleItems, <ShieldCheck size={16} color={A} />)}
                   {renderAccordion("Guest Requirements", guestItems, <Users size={16} color={A} />)}
                   {!isDirectBooking && renderAccordion("Cancellation Policy", cancelItems, <Clock size={16} color={A} />)}
                   {renderAccordion("Foreigner Guidelines", foreignerItems, <Info size={16} color={A} />)}
