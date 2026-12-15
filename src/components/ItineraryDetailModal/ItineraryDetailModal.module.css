@@ -177,7 +177,7 @@
     max-height: calc(100vh - 26px);
     max-height: calc(100dvh - 26px);
     gap: 10px;
-    padding: 56px 12px 12px;
+    padding: 12px;
   }
 
   .close {
@@ -202,5 +202,6 @@
 
   .thumbnails {
     contain: size;
+    margin-top: 44px;
   }
 }
