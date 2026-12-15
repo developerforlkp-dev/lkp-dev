@@ -811,7 +811,7 @@ export default function MobileHostProfileView({
                                 fontFamily: '"Plus Jakarta Sans", "Inter", sans-serif',
                               }}
                             >
-                              {priceFormatted}
+                              {activeTabKey === "stays" ? `From ${priceFormatted}` : priceFormatted}
                             </span>
                           </div>
                         ) : !rawListing.isPriceLoading && (

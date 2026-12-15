@@ -2603,6 +2603,10 @@ const collectStayCardPrices = (payload) => {
 
   const addPriceObject = (value) => {
     if (value == null) return;
+    if (Array.isArray(value)) {
+      value.forEach(addPriceObject);
+      return;
+    }
     if (typeof value !== "object") {
       addPrice(value);
       return;
@@ -2645,6 +2649,10 @@ const collectStayCardPrices = (payload) => {
   return prices;
 };
 
+const isHostelStay = (stay) => Boolean(stay?.isHostel) ||
+  [stay?.bookingScope, stay?.inventoryScope, stay?.propertyType, stay?.stayType]
+    .some((type) => String(type || "").toLowerCase().includes("hostel"));
+
 export const getStayCardPrice = async (stay = {}) => {
   const existingPrices = collectStayCardPrices(stay);
   if (existingPrices.length > 0) return Math.min(...existingPrices);
@@ -2652,10 +2660,7 @@ export const getStayCardPrice = async (stay = {}) => {
   const stayId = stay?.stayId ?? stay?.stay_id ?? stay?.id ?? stay?._id;
   if (stayId == null || stayId === "") return null;
 
-  const stayType = String(
-    stay?.bookingScope || stay?.inventoryScope || stay?.propertyType || stay?.stayType || ""
-  ).toLowerCase();
-  const isHostel = stayType.includes("hostel") || Boolean(stay?.isHostel);
+  const isHostel = isHostelStay(stay);
 
   try {
     const pricePayload = isHostel
@@ -2669,6 +2674,12 @@ export const getStayCardPrice = async (stay = {}) => {
 
   try {
     const detailPayload = await getStayDetails(stayId);
+    // Host summaries can omit bookingScope. Use the confirmed scope for bed rates.
+    if (!isHostel && isHostelStay(detailPayload)) {
+      const hostelRates = await getStayHostelRoomPrices(stayId).catch(() => null);
+      const prices = collectStayCardPrices(hostelRates);
+      if (prices.length > 0) return Math.min(...prices);
+    }
     const detailPrices = collectStayCardPrices(detailPayload);
     return detailPrices.length > 0 ? Math.min(...detailPrices) : null;
   } catch (error) {

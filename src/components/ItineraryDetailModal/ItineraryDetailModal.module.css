@@ -167,12 +167,15 @@
 @media (max-width: 680px) {
   .dialog {
     width: calc(100% - 24px);
-    height: min(600px, calc(100% - 24px));
+    height: fit-content;
     border-radius: 18px;
   }
 
   .panel {
     grid-template-columns: minmax(0, 1fr) 56px;
+    height: auto;
+    max-height: calc(100vh - 26px);
+    max-height: calc(100dvh - 26px);
     gap: 10px;
     padding: 56px 12px 12px;
   }
@@ -194,6 +197,10 @@
   }
 
   .details {
-    padding: 16px 4px 8px;
+    padding: 16px 4px 0;
+  }
+
+  .thumbnails {
+    contain: size;
   }
 }

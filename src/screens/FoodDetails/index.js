@@ -30,6 +30,13 @@ import keralaFoodBg from "./kerala-culinary-bg.webp";
 import keralaFoodBgDark from "./kerala-culinary-bg-dark.webp";
 import DetailMarquee from "../../components/DetailMarquee";
 
+const formatDietaryOptions = (names) =>
+  (Array.isArray(names) ? names : [names])
+    .filter((name) => typeof name === "string")
+    .map((name) => name.trim())
+    .filter(Boolean)
+    .join(", ");
+
 const toDisplayString = (value) => {
   if (!value) return "";
   if (typeof value === "string") return value;
@@ -840,7 +847,7 @@ function CulinaryHero({ food, galleryItems }) {
   const title = food?.menuName || food?.title || "Signature Dish";
   const cuisine = Array.isArray(food?.cuisineTypeNames) ? food.cuisineTypeNames.join(", ") : (food?.cuisineTypeNames || food?.cuisineType?.displayName || "Gourmet");
   const category = toDisplayString(food?.category) || "Main Course";
-  const dietary = Array.isArray(food?.dietaryOptionNames) ? food.dietaryOptionNames.join(", ") : (food?.dietaryOptionNames || (food?.isVeg ? "Veg" : "Non-Veg"));
+  const dietary = formatDietaryOptions(food?.dietaryOptionNames);
   const serveModeNames = food?.serveModeNames || food?.serviceModeNames || [];
   const serveMode = Array.isArray(serveModeNames) && serveModeNames.length > 0
     ? serveModeNames.join(", ")
@@ -1888,7 +1895,7 @@ function FoodMetadataCard({ food }) {
   
   const cuisine = Array.isArray(food?.cuisineTypeNames) ? food.cuisineTypeNames.join(", ") : (food?.cuisineTypeNames || food?.cuisineType?.displayName || "Gourmet");
   const category = toDisplayString(food?.category) || "Main Course";
-  const dietary = Array.isArray(food?.dietaryOptionNames) ? food.dietaryOptionNames.join(", ") : (food?.dietaryOptionNames || (food?.isVeg ? "Vegetarian" : "Non-Vegetarian"));
+  const dietary = formatDietaryOptions(food?.dietaryOptionNames);
   const serveModeNames = food?.serveModeNames || food?.serviceModeNames || [];
   const serveMode = Array.isArray(serveModeNames) && serveModeNames.length > 0
     ? serveModeNames.join(", ")
@@ -1926,6 +1933,12 @@ function FoodMetadataCard({ food }) {
 
   const tier = getPriceTier(food?.priceRange);
   const priceTierLabel = tier === 1 ? "Budget Friendly" : tier === 3 ? "Premium Dining" : "Gourmet Standard";
+  const amenities = [
+    { label: "Parking Slot", icon: MapPin, value: food?.isParkingAvailable || food?.parkingAvailable ? "Parking Available" : "Street Parking" },
+    { label: "Seasonal Availability", icon: CloudSun, value: food?.seasonalAvailability },
+    { label: "Advanced Booking Required", icon: Calendar, value: food?.advancedBookingRequired },
+    { label: "Family Friendly", icon: Users, value: food?.familyFriendly },
+  ];
 
   return (
     <div style={{ maxWidth: 1320, margin: isMobile ? "24px auto 16px" : "36px auto 20px", padding: "0 20px", boxSizing: "border-box", width: "100%" }}>
@@ -2003,29 +2016,30 @@ function FoodMetadataCard({ food }) {
               </div>
             </motion.div>
 
-            {/* Card 3: Dietary Options */}
-            <motion.div
-              whileHover={{ scale: 1.02, borderColor: tokens.A, boxShadow: `0 8px 16px ${tokens.AL}` }}
-              style={{
-                display: "flex",
-                gap: 12,
-                alignItems: "center",
-                padding: "16px",
-                borderRadius: "14px",
-                border: `1px solid ${tokens.B}`,
-                background: theme === "dark" ? "rgba(255,255,255,0.015)" : "rgba(0,0,0,0.005)",
-                transition: "all 0.2s ease",
-                minWidth: 0
-              }}
-            >
-              <div style={{ width: 38, height: 38, borderRadius: "10px", background: tokens.AL, display: "flex", alignItems: "center", justifyContent: "center", color: tokens.A, flexShrink: 0 }}>
-                <Leaf size={18} />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <span style={{ display: "block", fontSize: "10px", fontWeight: 700, textTransform: "uppercase", color: tokens.M, letterSpacing: "0.05em", lineHeight: 1.1 }}>Dietary Options</span>
-                <span style={{ display: "block", fontWeight: 700, fontSize: "14px", color: tokens.FG, lineHeight: 1.2, wordBreak: "break-word" }}>{dietary}</span>
-              </div>
-            </motion.div>
+            {dietary && (
+              <motion.div
+                whileHover={{ scale: 1.02, borderColor: tokens.A, boxShadow: `0 8px 16px ${tokens.AL}` }}
+                style={{
+                  display: "flex",
+                  gap: 12,
+                  alignItems: "center",
+                  padding: "16px",
+                  borderRadius: "14px",
+                  border: `1px solid ${tokens.B}`,
+                  background: theme === "dark" ? "rgba(255,255,255,0.015)" : "rgba(0,0,0,0.005)",
+                  transition: "all 0.2s ease",
+                  minWidth: 0
+                }}
+              >
+                <div style={{ width: 38, height: 38, borderRadius: "10px", background: tokens.AL, display: "flex", alignItems: "center", justifyContent: "center", color: tokens.A, flexShrink: 0 }}>
+                  <Leaf size={18} />
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <span style={{ display: "block", fontSize: "10px", fontWeight: 700, textTransform: "uppercase", color: tokens.M, letterSpacing: "0.05em", lineHeight: 1.1 }}>Dietary Options</span>
+                  <span style={{ display: "block", fontWeight: 700, fontSize: "14px", color: tokens.FG, lineHeight: 1.2, wordBreak: "break-word" }}>{dietary}</span>
+                </div>
+              </motion.div>
+            )}
 
             {/* Card 4: Service Mode */}
             <motion.div
@@ -2075,30 +2089,31 @@ function FoodMetadataCard({ food }) {
               </div>
             </motion.div>
 
-            {/* Card 6: Parking Available */}
-            <motion.div
-              whileHover={{ scale: 1.02, borderColor: tokens.A, boxShadow: `0 8px 16px ${tokens.AL}` }}
-              style={{
-                display: "flex",
-                gap: 12,
-                alignItems: "center",
-                padding: "16px",
-                borderRadius: "14px",
-                border: `1px solid ${tokens.B}`,
-                background: theme === "dark" ? "rgba(255,255,255,0.015)" : "rgba(0,0,0,0.005)",
-                transition: "all 0.2s ease",
-                minWidth: 0
-              }}
-            >
-              <div style={{ width: 38, height: 38, borderRadius: "10px", background: tokens.AL, display: "flex", alignItems: "center", justifyContent: "center", color: tokens.A, flexShrink: 0 }}>
-                <MapPin size={18} />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <span style={{ display: "block", fontSize: "10px", fontWeight: 700, textTransform: "uppercase", color: tokens.M, letterSpacing: "0.05em", lineHeight: 1.1 }}>Parking Slot</span>
-                <span style={{ display: "block", fontWeight: 700, fontSize: "14px", color: tokens.FG, lineHeight: 1.2, wordBreak: "break-word" }}>{food?.isParkingAvailable || food?.parkingAvailable ? "Parking Available" : "Street Parking"}</span>
-              </div>
-            </motion.div>
-
+            {amenities.filter(({ value }) => value != null).map(({ label, icon: AmenityIcon, value }) => (
+              <motion.div
+                key={label}
+                whileHover={{ scale: 1.02, borderColor: tokens.A, boxShadow: `0 8px 16px ${tokens.AL}` }}
+                style={{
+                  display: "flex",
+                  gap: 12,
+                  alignItems: "center",
+                  padding: "16px",
+                  borderRadius: "14px",
+                  border: `1px solid ${tokens.B}`,
+                  background: theme === "dark" ? "rgba(255,255,255,0.015)" : "rgba(0,0,0,0.005)",
+                  transition: "all 0.2s ease",
+                  minWidth: 0
+                }}
+              >
+                <div style={{ width: 38, height: 38, borderRadius: "10px", background: tokens.AL, display: "flex", alignItems: "center", justifyContent: "center", color: tokens.A, flexShrink: 0 }}>
+                  <AmenityIcon size={18} />
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <span style={{ display: "block", fontSize: "10px", fontWeight: 700, textTransform: "uppercase", color: tokens.M, letterSpacing: "0.05em", lineHeight: 1.1 }}>{label}</span>
+                  <span style={{ display: "block", fontWeight: 700, fontSize: "14px", color: tokens.FG, lineHeight: 1.2, wordBreak: "break-word" }}>{typeof value === "boolean" ? (value ? "Yes" : "No") : value}</span>
+                </div>
+              </motion.div>
+            ))}
           </div>
 
           {/* Barcode / Ticket Bottom Accent */}
