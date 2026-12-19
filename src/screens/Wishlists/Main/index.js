@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import cn from "classnames";
 import styles from "./Main.module.sass";
 import Card from "../../../components/Card";
@@ -177,9 +178,16 @@ const Main = () => {
 
         {requiresLogin ? (
           <div className={styles.emptyWrapper}>
-            <h1 className="h2">Sign in to view your wishlist</h1>
-            <button type="button" className="button" onClick={() => setShowLogin(true)}>
-              Sign in
+            <div className={styles.emptyEyebrow}>YOUR COLLECTION</div>
+            <p className={styles.emptyDescription}>
+              Save experiences, events, and stays to your wishlist to build your dream itinerary.
+            </p>
+            <button
+              type="button"
+              className={cn("button", styles.emptyCta)}
+              onClick={() => setShowLogin(true)}
+            >
+              Sign In
             </button>
             {showLogin && <LoginPromptModal visible onClose={() => setShowLogin(false)} />}
           </div>
@@ -226,8 +234,13 @@ const Main = () => {
           </>
         ) : (
           <div className={styles.emptyWrapper}>
-            <h1 className="h2">Your wishlist is empty</h1>
-            <p>Save a listing to find it here later.</p>
+            <div className={styles.emptyEyebrow}>YOUR COLLECTION</div>
+            <p className={styles.emptyDescription}>
+              Save experiences, events, and stays to your wishlist to build your dream itinerary.
+            </p>
+            <Link className={cn("button", styles.emptyCta)} to="/">
+              Explore All
+            </Link>
           </div>
         )}
       </div>
