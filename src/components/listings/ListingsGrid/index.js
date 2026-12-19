@@ -125,17 +125,6 @@ const ListCard = ({ item, listing }) => {
                 <span>Up to {maxGuests} guest{maxGuests > 1 ? 's' : ''}</span>
               </div>
             )}
-
-            {item.tags && item.tags.length > 0 && (
-              <div className={styles.tagsContainer}>
-                {item.tags.slice(0, 2).map((tag, idx) => {
-                  const tagText = typeof tag === 'string' ? tag : (tag?.name || tag?.title);
-                  return tagText ? (
-                    <span className={styles.tagChip} key={idx}>{tagText}</span>
-                  ) : null;
-                })}
-              </div>
-            )}
           </div>
         </div>
 
