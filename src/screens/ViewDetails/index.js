@@ -4510,12 +4510,17 @@ const ViewDetails = () => {
                     })()}
 
                     {/* Subtotal */}
-                    {(booking?.pricing?.subtotal || booking?.originalData?.subtotal) && (
-                      <div className={paymentStyles.row}>
-                        <span className={paymentStyles.label}>Subtotal</span>
-                        <span>{booking?.pricing?.subtotal || formatMoney(booking?.originalData?.subtotal, booking?.originalData?.currency)}</span>
-                      </div>
-                    )}
+                    {(() => {
+                      const basePriceVal = booking?.pricing?.basePrice || formatMoney(booking?.originalData?.basePrice, booking?.originalData?.currency);
+                      const subtotalVal = booking?.pricing?.subtotal || (booking?.originalData?.subtotal ? formatMoney(booking?.originalData?.subtotal, booking?.originalData?.currency) : null);
+                      if (!subtotalVal || subtotalVal === basePriceVal) return null;
+                      return (
+                        <div className={paymentStyles.row}>
+                          <span className={paymentStyles.label}>Subtotal</span>
+                          <span>{subtotalVal}</span>
+                        </div>
+                      );
+                    })()}
 
                     {/* Discounts */}
                     {(booking?.pricing?.discountAmount || (booking?.originalData?.discountAmount && parseFloat(booking.originalData.discountAmount) > 0)) && (

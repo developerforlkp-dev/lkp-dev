@@ -3157,12 +3157,17 @@ const Main = ({
                     })()}
 
                     {/* Subtotal */}
-                    {(selectedBookingForPayment?.pricing?.subtotal || selectedBookingForPayment?.bookingData?.subtotal > 0) && (
-                      <div className={paymentStyles.row}>
-                        <span className={paymentStyles.label}>Subtotal</span>
-                        <span>{selectedBookingForPayment?.pricing?.subtotal || formatMoney(selectedBookingForPayment?.bookingData?.subtotal, selectedBookingForPayment?.bookingData?.currency)}</span>
-                      </div>
-                    )}
+                    {(() => {
+                      const basePriceVal = selectedBookingForPayment?.pricing?.basePrice || formatMoney(selectedBookingForPayment?.bookingData?.basePrice, selectedBookingForPayment?.bookingData?.currency);
+                      const subtotalVal = selectedBookingForPayment?.pricing?.subtotal || (selectedBookingForPayment?.bookingData?.subtotal > 0 ? formatMoney(selectedBookingForPayment?.bookingData?.subtotal, selectedBookingForPayment?.bookingData?.currency) : null);
+                      if (!subtotalVal || subtotalVal === basePriceVal) return null;
+                      return (
+                        <div className={paymentStyles.row}>
+                          <span className={paymentStyles.label}>Subtotal</span>
+                          <span>{subtotalVal}</span>
+                        </div>
+                      );
+                    })()}
 
                     {/* Discounts */}
                     {(selectedBookingForPayment?.pricing?.discountAmount || (selectedBookingForPayment?.bookingData?.discountAmount && parseFloat(selectedBookingForPayment.bookingData.discountAmount) > 0)) && (
