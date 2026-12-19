@@ -16,6 +16,7 @@ import { Footer } from "../../components/JUI/Footer";
 import RelatedListingsStrip from "../../components/RelatedListingsStrip";
 import ExperienceReelsCarousel from "../../components/ExperienceReelsCarousel";
 import { getPlaceDetails, getHost, getHostContent } from "../../utils/api";
+import LkpQualityIndex from "../../components/LkpQualityIndex";
 import ShareButton from "../../components/ShareButton";
 import useDocumentTitle from "../../hooks/useDocumentTitle";
 import DetailPageNavPortal from "../../components/DetailPageNavPortal";
@@ -4211,6 +4212,7 @@ function MobilePlaceDetails({
 
       {/* 1. Hero Image with floating content */}
       <MobileHero place={place} galleryItems={galleryItems} id={currentListingId} />
+      <LkpQualityIndex index={place?.lkpQualityIndex} tokens={tokens} />
 
       {/* Place Description */}
       <PlaceDescription place={place} />
@@ -4544,6 +4546,7 @@ const PlaceDetails = () => {
       {!isMobile && <DetailPageNavPortal activeCategory="places" />}
 
       <PlaceHero place={place} galleryItems={galleryItems} id={currentListingId} />
+      <LkpQualityIndex index={place?.lkpQualityIndex} tokens={tokens} />
 
       <PlaceDescription place={place} />
       <PremiumMarquee items={place?.tags} isMobile={false} fallbackItems={["Authentic Experience", "Local Heritage", "Curated Journey", "Memorable Moments"]} />

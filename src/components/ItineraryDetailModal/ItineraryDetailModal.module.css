@@ -52,7 +52,7 @@
   grid-template-rows: minmax(0, 1fr);
   gap: 16px;
   height: 100%;
-  padding: 62px 20px 20px;
+  padding: 12px 20px 20px;
   box-sizing: border-box;
 }
 
@@ -108,7 +108,7 @@
 .details {
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 8px 20px 8px 28px;
+  padding: 0 20px 8px 28px;
   overflow-wrap: anywhere;
 }
 
@@ -128,6 +128,7 @@
 
 .thumbnails {
   position: relative;
+  margin-top: 50px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -167,14 +168,17 @@
 @media (max-width: 680px) {
   .dialog {
     width: calc(100% - 24px);
-    height: min(600px, calc(100% - 24px));
+    height: fit-content;
     border-radius: 18px;
   }
 
   .panel {
     grid-template-columns: minmax(0, 1fr) 56px;
+    height: auto;
+    max-height: calc(100vh - 26px);
+    max-height: calc(100dvh - 26px);
     gap: 10px;
-    padding: 56px 12px 12px;
+    padding: 12px;
   }
 
   .close {
@@ -194,6 +198,11 @@
   }
 
   .details {
-    padding: 16px 4px 8px;
+    padding: 16px 4px 0;
+  }
+
+  .thumbnails {
+    contain: size;
+    margin-top: 44px;
   }
 }

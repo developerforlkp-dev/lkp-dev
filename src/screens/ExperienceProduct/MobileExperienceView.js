@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "../../components/JUI/Theme";
 import FullScreenImage from "../../components/FullScreenImage";
+import AddonPhotos from "../../components/AddonPhotos";
 import ItineraryDetailModal, {
   getItineraryStepDescription,
   getItineraryStepImage,
@@ -24,6 +25,7 @@ import DetailMarquee from "../../components/DetailMarquee";
 import ReviewRatingSummary from "../../components/ReviewRatingSummary";
 import { getShareText } from "../../utils/shareUtils";
 import "./MobileExperienceView.css";
+import { getGuestRequirementItems } from "./guestRequirements";
 
 /* ── helpers (copied from parent to avoid coupling) ── */
 const fmt = (url) => {
@@ -126,6 +128,7 @@ export default function MobileExperienceView({
   const { tokens: { A, FG, M, B, W, BG, S, AL, AH }, theme } = useTheme();
   const isDark = theme === "dark";
   const location = useLocation();
+  const guestItems = getGuestRequirementItems(listing?.guestRequirements);
 
   const queryParams = new URLSearchParams(location.search);
   const initialDateStr = queryParams.get("date");
@@ -142,9 +145,6 @@ export default function MobileExperienceView({
   const [photoIndex, setPhotoIndex] = useState(0);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [itineraryStepIndex, setItineraryStepIndex] = useState(null);
-  const [addonPhotoVisible, setAddonPhotoVisible] = useState(false);
-  const [selectedAddonImages, setSelectedAddonImages] = useState([]);
-  const [addonPhotoIndex, setAddonPhotoIndex] = useState(0);
   const [reviewsModalOpen, setReviewsModalOpen] = useState(false);
 
   /* ── footer visibility handler ── */
@@ -610,34 +610,13 @@ export default function MobileExperienceView({
               const addon = addonItem.addon || addonItem;
               const addonId = addon.addonId || addon.id;
               const selected = selectedAddOns.find(a => (a.addonId || a.id) === addonId || (a.addon?.addonId || a.addon?.id) === addonId);
-              const addonImages = [...new Set([
-                ...(Array.isArray(addon.imageUrls) ? addon.imageUrls : []),
-                addon.imageUrl,
-                addon.image,
-                ...(Array.isArray(addonItem.imageUrls) ? addonItem.imageUrls : []),
-                addonItem.imageUrl,
-                addonItem.image
-              ].map(fmt).filter(Boolean))];
-              const addonImg = addonImages[0];
               const price = addon.price || addon.addonPrice || addon.amount || 0;
               const addonName = addon.title || addon.name || addon.addonName || `Add-on ${i + 1}`;
               const isGroupAddon = addon.pricingType === "Group" || addon.priceType === "per_booking";
 
               return (
                 <div key={i} className="mob-addon-card" style={{ borderColor: selected ? A : B, background: isDark ? "#111" : W }}>
-                  {addonImages.length > 0 && (
-                    <img
-                      className="mob-addon-img"
-                      src={addonImg}
-                      alt={addonName}
-                      loading="lazy"
-                      onClick={() => {
-                        setSelectedAddonImages(addonImages);
-                        setAddonPhotoIndex(0);
-                        setAddonPhotoVisible(true);
-                      }}
-                    />
-                  )}
+                  <AddonPhotos item={addonItem} formatImage={fmt} name={addonName} className="mob-addon-img" style={{ width: 72, height: 72, flexShrink: 0 }} />
                   <div className="mob-addon-info">
                     <p className="mob-addon-name" style={{ color: FG }}>{addonName}</p>
                     <p className="mob-addon-price" style={{ color: A }}>
@@ -860,15 +839,13 @@ export default function MobileExperienceView({
       {/* ╔═══════════════════════════════════╗
           ║        POLICIES SECTION           ║
           ╚═══════════════════════════════════╝ */}
-      {(listing?.guestRequirements?.length > 0 || listing?.cancellationPolicySummary || listing?.cancellationPolicyText || listing?.experienceRules) && (
+      {(guestItems.length > 0 || listing?.foreignersAllowed != null || listing?.ticketPriceApplicableToForeigners != null || listing?.cancellationPolicySummary || listing?.cancellationPolicyText || listing?.experienceRules) && (
         <div className="mob-section" style={{ background: isDark ? BG : W }}>
           <span className="mob-section-eyebrow" style={{ color: A }}>Essential Guidelines</span>
           <h2 className="mob-section-title" style={{ color: FG }}>Things to Keep in Mind</h2>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {(() => {
-              const expItems = [];
-              const guestItems = [];
               const cancelItems = [];
               const experienceRuleItems = [];
 
@@ -899,20 +876,6 @@ export default function MobileExperienceView({
                 if (questionsList.length > 0) {
                   experienceRuleItems.push({ title: null, questions: questionsList });
                 }
-              }
-
-              if (Array.isArray(listing?.guestRequirements)) {
-                listing.guestRequirements.forEach((req) => {
-                  const title = req.setting?.title || "Requirement";
-                  const desc = req.setting?.description || "";
-                  const item = { title, desc, questions: req.questions };
-
-                  if (title.toLowerCase().includes("rule") || title.toLowerCase().includes("guideline") || title.toLowerCase().includes("experience")) {
-                    expItems.push(item);
-                  } else {
-                    guestItems.push(item);
-                  }
-                });
               }
 
               if (!isDirectBooking && (listing?.cancellationPolicySummary || listing?.cancellationPolicyText || listing?.cancellationPolicy)) {
@@ -1033,7 +996,7 @@ export default function MobileExperienceView({
 
               return (
                 <>
-                  {renderAccordion("Experience Rules", experienceRuleItems.length > 0 ? experienceRuleItems : expItems, <ShieldCheck size={16} color={A} />)}
+                  {renderAccordion("Experience Rules", experienceRuleItems, <ShieldCheck size={16} color={A} />)}
                   {renderAccordion("Guest Requirements", guestItems, <Users size={16} color={A} />)}
                   {!isDirectBooking && renderAccordion("Cancellation Policy", cancelItems, <Clock size={16} color={A} />)}
                   {renderAccordion("Foreigner Guidelines", foreignerItems, <Info size={16} color={A} />)}
@@ -1301,15 +1264,6 @@ export default function MobileExperienceView({
             currentIndex={photoIndex}
             onNavigate={setPhotoIndex}
             onClose={() => setPhotoVisible(false)}
-          />
-        )}
-        {addonPhotoVisible && selectedAddonImages.length > 0 && (
-          <FullScreenImage
-            src={selectedAddonImages[addonPhotoIndex]}
-            items={selectedAddonImages}
-            currentIndex={addonPhotoIndex}
-            onNavigate={setAddonPhotoIndex}
-            onClose={() => setAddonPhotoVisible(false)}
           />
         )}
         {reviewsModalOpen && (

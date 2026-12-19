@@ -1,4 +1,5 @@
 import { getInstagramReelUrls } from "../../utils/socialMedia";
+import AddonPhotos from "../../components/AddonPhotos";
 import React, { useEffect, useState, useMemo, useRef } from "react";
 import { useLocation, useParams, useHistory, Link } from "react-router-dom";
 import moment from "moment";
@@ -45,6 +46,7 @@ import Favorite from "../../components/Favorite";
 import DetailPageNavPortal from "../../components/DetailPageNavPortal";
 import useIsMobile from "../../hooks/useIsMobile";
 import MobileExperienceView from "./MobileExperienceView";
+import { getGuestRequirementItems } from "./guestRequirements";
 import CuratedContent from "../../components/CuratedContent";
 import ExperienceReelsCarousel from "../../components/ExperienceReelsCarousel";
 import { isDirectBookingPathOrState } from "../../utils/directBooking";
@@ -1737,16 +1739,6 @@ const ExperienceProduct = () => {
                       const addon = item.addon || item;
                       const addonId = addon.addonId || addon.id;
                       const pricingType = addon.pricingType || (addon.priceType === "per_booking" ? "Group" : "Individual");
-                      const addonImages = [...new Set([
-                        ...(Array.isArray(addon.imageUrls) ? addon.imageUrls : []),
-                        addon.imageUrl,
-                        addon.image,
-                        ...(Array.isArray(item.imageUrls) ? item.imageUrls : []),
-                        item.imageUrl,
-                        item.image,
-                        addon.coverImageUrl,
-                        addon.coverPhotoUrl
-                      ].map(formatImageUrl).filter(Boolean))];
                       const isSelected = selectedAddOns.some(a => (a.addonId || a.id) === addonId);
 
                       return (
@@ -1774,24 +1766,9 @@ const ExperienceProduct = () => {
                         >
                           {/* Left side: ONLY image */}
                           <div style={{ width: "160px", minHeight: "160px", alignSelf: "stretch", flexShrink: 0, overflow: "hidden", background: W, position: "relative" }}>
-                            {addonImages.length ? (
-                              <div style={{ display: "flex", position: "absolute", inset: 0, overflowX: "auto", scrollSnapType: "x mandatory", scrollbarWidth: "none" }}>
-                                {addonImages.map((imageUrl, imageIndex) => (
-                                  <img
-                                    key={`${imageUrl}-${imageIndex}`}
-                                    src={imageUrl}
-                                    style={{ flex: "0 0 100%", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", scrollSnapAlign: "start" }}
-                                    alt={`${addon.title || "Add-on"} ${imageIndex + 1}`}
-                                    loading="lazy"
-                                    onError={(e) => { e.currentTarget.style.display = "none"; }}
-                                  />
-                                ))}
-                              </div>
-                            ) : (
-                              <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: AL }}>
+                            <AddonPhotos item={item} formatImage={formatImageUrl} style={{ position: "absolute", inset: 0 }} fallback={<div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: AL }}>
                                 <Plus size={24} color={A} />
-                              </div>
-                            )}
+                              </div>} />
                           </div>
 
                           {/* Right side: Content info columns */}
@@ -3621,8 +3598,7 @@ function ExperiencePolicies({ listing, isDirectBooking = false }) {
   const { theme, tokens: { FG, W, B, A, M, BG } } = useTheme();
 
   const policies = useMemo(() => {
-    const expItems = [];
-    const guestItems = [];
+    const guestItems = getGuestRequirementItems(listing?.guestRequirements);
     const cancelItems = [];
     const experienceRuleItems = [];
 
@@ -3656,20 +3632,6 @@ function ExperiencePolicies({ listing, isDirectBooking = false }) {
       }
     }
 
-    if (Array.isArray(listing?.guestRequirements)) {
-      listing.guestRequirements.forEach((req, i) => {
-        const title = req.setting?.title || "Requirement";
-        const body = req.setting?.description || null;
-        const item = { id: i, title, body, questions: req.questions };
-
-        if (title.toLowerCase().includes("rule") || title.toLowerCase().includes("guideline") || title.toLowerCase().includes("experience")) {
-          expItems.push(item);
-        } else {
-          guestItems.push(item);
-        }
-      });
-    }
-
     if (!isDirectBooking && (listing?.cancellationPolicySummary || listing?.cancellationPolicyText || listing?.cancellationPolicy)) {
       let rawPolicy = listing.cancellationPolicySummary || listing.cancellationPolicyText || listing.cancellationPolicy;
       if (rawPolicy && typeof rawPolicy === "string" && rawPolicy.toLowerCase().includes("no refunds are available for cancellations")) {
@@ -3685,8 +3647,6 @@ function ExperiencePolicies({ listing, isDirectBooking = false }) {
     const categories = [];
     if (experienceRuleItems.length > 0) {
       categories.push({ id: 'cat-exp-rules', title: "Experience Rules", items: experienceRuleItems });
-    } else if (expItems.length > 0) {
-      categories.push({ id: 'cat-exp', title: "Experience Rules", items: expItems });
     }
     if (guestItems.length > 0) {
       categories.push({ id: 'cat-guest', title: "Guest Requirements", items: guestItems });
