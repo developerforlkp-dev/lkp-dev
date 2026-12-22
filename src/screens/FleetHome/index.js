@@ -873,24 +873,26 @@ const FleetHome = () => {
                 <Icon name="location" size="20" />
                 <div className={styles.searchFieldContent}>
                   <div className={styles.searchLabel}>Where would you like to go?</div>
-                  <input
-                    type="text"
-                    placeholder="Search districts, cities..."
-                    className={styles.searchInput}
-                    value={searchQuery}
-                    onChange={(e) => {
-                      const value = e.target.value;
-                      setSearchQuery(value);
-                      if (!selectedDestination || value !== selectedDestination.description) {
-                        setSelectedDestination(null);
-                      }
-                    }}
-                    onFocus={() => {
-                      if (destinationSuggestions.length > 0) {
-                        setShowDestinationSuggestions(true);
-                      }
-                    }}
-                    onKeyDown={(e) => {
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, width: "100%" }}>
+                    <input
+                      type="text"
+                      placeholder="Search districts, cities..."
+                      className={styles.searchInput}
+                      style={{ flex: 1, minWidth: 0 }}
+                      value={searchQuery}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        setSearchQuery(value);
+                        if (!selectedDestination || value !== selectedDestination.description) {
+                          setSelectedDestination(null);
+                        }
+                      }}
+                      onFocus={() => {
+                        if (destinationSuggestions.length > 0) {
+                          setShowDestinationSuggestions(true);
+                        }
+                      }}
+                      onKeyDown={(e) => {
                       if (e.key === "ArrowDown") {
                         if (destinationSuggestions.length === 0) return;
                         e.preventDefault();
@@ -924,6 +926,37 @@ const FleetHome = () => {
                       }
                     }}
                   />
+                    {searchQuery && (
+                      <button
+                        type="button"
+                        aria-label="Clear destination"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSearchQuery("");
+                          setSelectedDestination(null);
+                          setShowDestinationSuggestions(false);
+                        }}
+                        style={{
+                          flexShrink: 0,
+                          width: 20,
+                          height: 20,
+                          borderRadius: "50%",
+                          border: "none",
+                          background: "rgba(119, 126, 144, 0.16)",
+                          color: "inherit",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          cursor: "pointer",
+                          padding: 0,
+                          fontSize: 13,
+                          lineHeight: 1,
+                        }}
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
                   {showDestinationSuggestions && destinationSuggestions.length > 0 && (
                     <div className={styles.destinationSuggestions}>
                       {destinationSuggestions.map((suggestion, index) => (

@@ -141,7 +141,8 @@ function injectStyles() {
         border-right: 1px solid rgba(0,0,0,0.04);
         box-shadow: 0 -8px 40px rgba(0,0,0,0.12), 0 -2px 8px rgba(0,0,0,0.06);
         padding-bottom: env(safe-area-inset-bottom, 20px);
-        max-height: 92vh;
+        max-height: calc(100vh - 88px);
+        max-height: calc(100dvh - 88px - env(safe-area-inset-top, 0px));
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
       }

@@ -5830,7 +5830,7 @@ export function BookingSystem({ listing, type = "experience", selectedAddOns = [
                     </motion.button>
                   </div>
 
-                  <div style={{ flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "0 28px 12px", color: M, fontSize: 10, background: BG }}>
+                  <div style={{ flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "4px 16px 8px", color: M, fontSize: 10, background: BG }}>
                     <ShieldCheck size={12} />
                     <span style={{ fontWeight: 600 }}>{isDirect ? "Secure booking & payment" : "Secure booking & payment powered by Little Known Planet"}</span>
                   </div>
@@ -6027,11 +6027,11 @@ export function BookingSystem({ listing, type = "experience", selectedAddOns = [
             padding: 0 !important;
             flex: 0 0 32px !important;
           }
-          .booking-modal-column { padding: 32px 20px !important; }
+          .booking-modal-column { padding: 16px 16px !important; }
           .booking-modal-footer { 
             flex-direction: column !important; 
-            gap: 16px !important; 
-            padding: 20px !important; 
+            gap: 10px !important; 
+            padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important; 
             align-items: stretch !important;
             text-align: center !important;
             flex-shrink: 0 !important;
@@ -6039,7 +6039,7 @@ export function BookingSystem({ listing, type = "experience", selectedAddOns = [
             box-shadow: 0 -8px 24px rgba(0,0,0,0.12) !important;
             border-top: 1px solid ${B} !important;
           }
-          .booking-modal-footer button { width: 100% !important; padding: 14px 20px !important; font-size: 16px !important; }
+          .booking-modal-footer button { width: 100% !important; padding: 12px 16px !important; font-size: 15px !important; }
           .booking-modal-closed { padding: 40px 20px !important; }
           
           .booking-trigger {

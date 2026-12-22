@@ -23,8 +23,8 @@
     margin-top: 24px
     margin-bottom: 24px
     +m
-        margin-top: 20px
-        margin-bottom: 20px
+        margin-top: 12px
+        margin-bottom: 14px
 
 .backButton
     +m
@@ -36,6 +36,10 @@
     color: $n2
     +dark
         color: $n8
+    +m
+        font-size: 22px
+        line-height: 1.25
+        letter-spacing: -0.02em
 
 .ratingRow
     display: flex
@@ -60,8 +64,9 @@
     margin-bottom: 48px
     box-shadow: 0 40px 120px -60px rgba(20, 20, 22, 0.38)
     +m
-        border-radius: 20px
-        margin-bottom: 32px
+        border-radius: 16px
+        margin-bottom: 16px
+        box-shadow: none
     img
         width: 100%
         height: 420px
@@ -95,7 +100,7 @@
     flex-direction: column
     gap: 28px
     +m
-        gap: 24px
+        gap: 0
 
 .card
     background: $n8
@@ -108,9 +113,19 @@
         border-color: $n3
         box-shadow: 0 8px 24px -16px rgba(10, 10, 12, 0.4)
     +m
-        border-radius: 18px
-        padding: 24px 20px
-        overflow: hidden
+        background: transparent
+        border: none
+        border-radius: 0
+        box-shadow: none
+        padding: 20px 0
+        border-bottom: 1px solid $n6
+        overflow: visible
+        +dark
+            background: transparent
+            border-color: $n3
+            box-shadow: none
+        &:last-child
+            border-bottom: none
 
 .summaryCard
     padding: 24px 32px
@@ -118,8 +133,8 @@
     +t
         padding: 20px 24px
     +m
-        padding: 20px
-        margin-bottom: 24px
+        padding: 16px 0 20px
+        margin-bottom: 0
 
 .summaryCard .cardTitle
     margin-bottom: 20px
@@ -133,8 +148,14 @@
     +dark
         color: $n8
     +m
-        margin-bottom: 16px
-        font-size: 20px
+        margin-bottom: 14px
+        font-size: 13px
+        font-weight: 700
+        text-transform: uppercase
+        letter-spacing: 0.06em
+        color: $n4
+        +dark
+            color: $n5
 
 .summaryGrid
     display: grid
@@ -146,9 +167,9 @@
         grid-template-columns: repeat(2, minmax(0, 1fr))
         gap: 16px 20px
     +m
-        grid-template-columns: 1fr
-        gap: 16px
-        margin-bottom: 20px
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        gap: 14px 16px
+        margin-bottom: 16px
 
 .guestInfoSection
     padding-top: 20px
@@ -171,6 +192,8 @@
     display: flex
     flex-direction: column
     gap: 6px
+    +m
+        gap: 3px
 
 .summaryLabel
     +caption-1
@@ -407,6 +430,12 @@
     width: 100%
     height: 100%
     border: 0
+    +m
+        position: absolute
+        inset: 0
+        display: block
+        width: 100%
+        height: 100%
 
 .directionsLink
     position: absolute

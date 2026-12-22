@@ -139,34 +139,42 @@
                 height: 18px
 
     .content
-        --payment-gutter: 18px
-        max-height: calc(100dvh - 64px)
+        --payment-gutter: 16px
+        display: flex
+        flex-direction: column
+        max-height: calc(100dvh - 32px - env(safe-area-inset-bottom, 0px))
         @media (max-width: 375px)
-            max-height: calc(100dvh - 48px)
+            max-height: calc(100dvh - 24px - env(safe-area-inset-bottom, 0px))
 
     .header
-        padding: 18px var(--payment-gutter) 12px
+        padding: 16px var(--payment-gutter) 8px
         border: 0
         h2
-            padding-right: 22px
-            margin-bottom: 5px
-            font-size: 17px
+            padding-right: 24px
+            margin-bottom: 4px
+            font-size: 16px
         p
             font-size: 12px
-            line-height: 1.4
+            line-height: 1.35
 
     .body
-        padding: 0 var(--payment-gutter)
+        flex: 1 1 auto
+        min-height: 0
+        overflow-y: auto
+        padding: 4px var(--payment-gutter) 8px
         scrollbar-width: none
+
+    .detailsBody
+        padding-top: 4px
 
     .cards
         grid-template-columns: minmax(0, 1fr)
-        gap: 12px
+        gap: 8px
         margin: 0
 
     .card
-        gap: 8px
-        padding: 12px
+        gap: 6px
+        padding: 10px 12px
         border-color: $n6
         border-radius: 10px
         background: $n8
@@ -174,12 +182,18 @@
             border-color: #253041
             background: #141d25
 
+    .priceCard
+        gap: 8px
+
     .cardTitle,
     .priceCard .cardTitle
         margin-bottom: 0
-        padding-bottom: 6px
+        padding-bottom: 4px
         border-color: $n6
-        font-size: 14px
+        font-size: 12px
+        font-weight: 700
+        text-transform: uppercase
+        letter-spacing: 0.04em
         line-height: 1.3
         +dark
             border-color: #26313d
@@ -188,10 +202,23 @@
     .priceRows
         gap: 4px
         font-size: 12px
-        line-height: 1.4
+        line-height: 1.35
 
     .priceRows
-        margin-top: 8px
+        margin-top: 4px
+
+    .summaryRows .row:first-child
+        flex-direction: column
+        align-items: flex-start
+        gap: 2px
+        padding-bottom: 4px
+        > :last-child
+            margin-inline-start: 0
+            text-align: left
+            font-weight: 600
+            font-size: 13px
+            line-height: 1.35
+            width: 100%
 
     .label
         +dark
@@ -199,7 +226,7 @@
 
     .summaryRows .row > :last-child,
     .timeSlotValue
-        font-weight: 400
+        font-weight: 500
 
     .priceRows .row > :last-child,
     .total > :last-child
@@ -207,8 +234,11 @@
         max-width: 60%
 
     .total
-        border-color: $n6
+        padding-top: 8px
+        margin-top: 4px
+        border-top: 1px solid $n6
         font-size: 14px
+        font-weight: 700
         line-height: 1.35
         +dark
             border-color: #26313d
@@ -222,9 +252,12 @@
 
     .footer
         flex-direction: column
+        flex-shrink: 0
         gap: 8px
-        padding: 18px var(--payment-gutter) 14px
-        border: 0
+        padding: 12px var(--payment-gutter) calc(12px + env(safe-area-inset-bottom, 0px))
+        border-top: 1px solid $n6
+        +dark
+            border-color: #26313d
 
     .footer .button
         flex: none
