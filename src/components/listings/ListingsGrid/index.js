@@ -114,9 +114,6 @@ const ListCard = ({ item, listing }) => {
 
         {/* MIDDLE: Description, guests limit, category/tags */}
         <div className={styles.middleLayer}>
-          {item.briefDescription && (
-            <p className={styles.description}>{item.briefDescription}</p>
-          )}
 
           <div className={styles.middleFooter}>
             {maxGuests && (
