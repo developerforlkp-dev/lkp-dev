@@ -4287,7 +4287,7 @@ function EventDetailsContent({ eventId }) {
     <ScopedThemeProvider>
       <ScopedStyles />
       <div className={isMobile ? "mob-exp" : ""} style={isMobile ? { background: BG, minHeight: "100vh" } : {}}>
-        <DetailPageNavPortal heroRef={heroRef} activeCategory="event" />
+        <DetailPageNavPortal heroRef={heroRef} activeCategory="events" />
         <ProgressBar />
         <Hero event={event} heroRef={heroRef} />
         <About event={event} />
