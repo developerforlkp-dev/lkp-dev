@@ -247,7 +247,7 @@ const ScopedStyles = () => (
     /* Refactored Sequential Amenities Layout */
     .editorial-narrative-block {
       max-width: 900px;
-      margin: 0 auto 40px auto;
+      margin: 0 auto 16px auto;
       text-align: center;
     }
     .premium-editorial-tag {
@@ -352,64 +352,70 @@ const ScopedStyles = () => (
 
     /* Amenities Grid and Tabs Section */
     .amenities-section-container {
-      margin-top: 32px;
+      margin-top: 0;
     }
     .professional-amenities-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 16px;
+      gap: 12px 24px;
+      margin-top: 0;
+      background: var(--S);
+      border: 1px solid var(--B);
+      border-radius: 16px;
+      padding: 20px 24px;
     }
     @media (max-width: 1024px) {
       .professional-amenities-grid {
         grid-template-columns: repeat(3, 1fr);
+        padding: 18px 20px;
       }
     }
     @media (max-width: 768px) {
       .professional-amenities-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 10px 16px;
+        padding: 16px;
       }
     }
     .professional-amenity-card {
-      background: var(--S);
-      border: 1px solid var(--B);
-      padding: 16px 20px;
-      border-radius: 14px;
+      background: transparent;
+      border: none;
+      padding: 4px 0;
+      border-radius: 0;
       display: flex;
       align-items: center;
-      gap: 12px;
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      gap: 10px;
+      transition: color 0.2s ease;
       cursor: default;
     }
     .professional-amenity-card:hover {
-      background: var(--W);
-      border-color: var(--A);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 151, 178, 0.08);
+      background: transparent;
+      border-color: transparent;
+      transform: none;
+      box-shadow: none;
     }
     .professional-amenity-card-icon {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: rgba(0, 151, 178, 0.05);
-      border: 1px solid var(--B);
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: rgba(0, 151, 178, 0.08);
+      border: none;
       color: var(--A);
       flex-shrink: 0;
-      transition: all 0.28s ease;
+      transition: background 0.2s ease;
     }
     .professional-amenity-card:hover .professional-amenity-card-icon {
-      background: rgba(0, 151, 178, 0.12);
-      border-color: var(--A);
-      transform: scale(1.05);
+      background: rgba(0, 151, 178, 0.14);
+      transform: none;
     }
     .professional-amenity-card-label {
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--FG);
-      font-family: "Poppins", sans-serif;
+      font-family: "Inter", sans-serif;
     }
     .amenities-view-toggle-btn {
       display: flex;
@@ -1906,7 +1912,7 @@ function StayAmenities({ stay }) {
               {dynamicFacilities.length > 0 ? (
                 <Rev delay={0.1}>
                   <div className="professional-amenities-grid">
-                    {(expanded ? dynamicFacilities : dynamicFacilities.slice(0, 8)).map((label) => {
+                    {dynamicFacilities.map((label) => {
                       const IconComp = getIcon(label);
                       return (
                         <div key={label} className="professional-amenity-card">
@@ -1918,14 +1924,6 @@ function StayAmenities({ stay }) {
                       );
                     })}
                   </div>
-                  {dynamicFacilities.length > 8 && (
-                    <button
-                      onClick={() => setExpanded(!expanded)}
-                      className="amenities-view-toggle-btn"
-                    >
-                      {expanded ? "View Less" : "View More"}
-                    </button>
-                  )}
                 </Rev>
               ) : (
                 <div style={{ padding: "40px", background: S, borderRadius: 16, border: `1px solid ${B}`, textAlign: "center" }}>
