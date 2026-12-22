@@ -1137,7 +1137,7 @@ const EarlyBirdTicker = ({ discounts, A, FG, isDark }) => {
 
 /* ─── MOBILE ABOUT SECTION ─────────── */
 function MobileAboutSection({ stay }) {
-  const { tokens: { A, FG, M } } = useTheme();
+  const { tokens: { A, FG, M, S, B } } = useTheme();
   const [expanded, setExpanded] = useState(false);
 
   const short = stay?.shortDescription || "";
@@ -1186,10 +1186,55 @@ function MobileAboutSection({ stay }) {
         </p>
       )}
       {isLong && (
-        <button className="read-more-btn" onClick={() => setExpanded(!expanded)} style={{ margin: "12px auto 0", display: "inline-flex", justifyContent: "center" }}>
+        <button className="read-more-btn" onClick={() => setExpanded(!expanded)} style={{ margin: "12px auto 0", display: "flex", justifyContent: "center", alignItems: "center" }}>
           {expanded ? "Read less" : "Read more"}{" "}
           <ChevronDown size={16} style={{ transform: expanded ? "rotate(180deg)" : "none", transition: "transform 0.3s" }} />
         </button>
+      )}
+      {(stay?.checkInTime || stay?.checkOutTime) && (
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: stay?.checkInTime && stay?.checkOutTime ? "1fr 1px 1fr" : "1fr",
+            alignItems: "center",
+            marginTop: 18,
+            padding: "12px 8px",
+            background: S,
+            border: `1px solid ${B}`,
+            borderRadius: 14,
+            width: "100%",
+          }}
+        >
+          {stay?.checkInTime && (
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
+                <Clock size={13} color={A} />
+                <span style={{ fontSize: 10.5, color: M, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", fontFamily: '"Inter", sans-serif' }}>
+                  Check-in
+                </span>
+              </div>
+              <span style={{ fontSize: 15, color: FG, fontWeight: 700, fontFamily: '"Inter", sans-serif' }}>
+                {stay.checkInTime}
+              </span>
+            </div>
+          )}
+          {stay?.checkInTime && stay?.checkOutTime && (
+            <div style={{ width: 1, height: 28, background: B }} />
+          )}
+          {stay?.checkOutTime && (
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
+                <Clock size={13} color={A} />
+                <span style={{ fontSize: 10.5, color: M, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", fontFamily: '"Inter", sans-serif' }}>
+                  Check-out
+                </span>
+              </div>
+              <span style={{ fontSize: 15, color: FG, fontWeight: 700, fontFamily: '"Inter", sans-serif' }}>
+                {stay.checkOutTime}
+              </span>
+            </div>
+          )}
+        </div>
       )}
     </div>
   );
