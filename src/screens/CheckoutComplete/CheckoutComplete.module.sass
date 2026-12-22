@@ -1,23 +1,30 @@
 @import ../../styles/helpers
 
 .section
+    min-height: calc(100vh - 96px)
+    display: flex
+    align-items: center
+    padding: 24px 0
+    +t
+        min-height: auto
+        display: block
+        padding: 24px 0 40px
     +m
-        padding-top: 24px
+        padding: 16px 0 32px
 
 .container
+    max-width: 1200px
+    width: 100%
+    +w
+        padding: 0 32px
+    +t
+        padding: 0 24px
     +m
-        padding: 0 8px
-
-.control
-    margin-bottom: 80px
-    +d
-        margin-bottom: 48px
-    +m
-        display: none
+        padding: 0 12px
 
 .row
     display: flex
-    align-items: flex-start
+    align-items: center
     margin: 0 -16px
     +t
         flex-direction: column
