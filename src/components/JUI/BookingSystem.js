@@ -5475,7 +5475,7 @@ export function BookingSystem({ listing, type = "experience", selectedAddOns = [
                                       onDateSelect={(date) => {
                                         setStartDate(date);
                                         setShowDatePicker(false);
-                                        if (!isEventBooking) setShowTimePicker(true);
+                                        if (!isEventBooking || eventAvailableDateKeys.size > 1) setShowTimePicker(true);
                                         setShowDateWarning(false);
                                         setValidationErrors(prev => {
                                           const next = { ...prev };

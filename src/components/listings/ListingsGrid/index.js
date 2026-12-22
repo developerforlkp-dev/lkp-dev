@@ -105,7 +105,7 @@ const ListCard = ({ item, listing }) => {
                   )}
                 </>
               ) : (
-                <span className={styles.ratingVal}>{isStay ? "New Stay" : "Newly Featured"}</span>
+                <span className={styles.ratingVal}>{isStay ? "New Stay" : "New"}</span>
               )}
             </div>
           </div>
@@ -114,9 +114,6 @@ const ListCard = ({ item, listing }) => {
 
         {/* MIDDLE: Description, guests limit, category/tags */}
         <div className={styles.middleLayer}>
-          {item.briefDescription && (
-            <p className={styles.description}>{item.briefDescription}</p>
-          )}
 
           <div className={styles.middleFooter}>
             {maxGuests && (

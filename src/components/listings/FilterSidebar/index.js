@@ -563,9 +563,11 @@ const FilterSidebar = ({
       {!hideHeader && (
         <div className={styles.header}>
           <h3 className={styles.title}>{getRefineTitle()}</h3>
-          <button className={styles.clearAllButton} onClick={onReset}>
-            Clear all
-          </button>
+          {activeChips.length > 0 && (
+            <button className={styles.clearAllButton} onClick={onReset}>
+              Clear all
+            </button>
+          )}
         </div>
       )}
 

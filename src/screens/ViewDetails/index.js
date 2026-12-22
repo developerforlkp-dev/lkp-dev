@@ -3760,16 +3760,18 @@ const ViewDetails = () => {
   return (
     <div className={cn("section", styles.section)}>
       <div className={cn("container", styles.container)}>
-        <header className={styles.header}>
-          <Link
-            to={sourceTab ? `/bookings/${sourceTab}` : "/bookings"}
-            className={cn("button-stroke", "button-small", styles.backButton)}
-            style={{ marginBottom: "24px", display: "inline-flex", alignItems: "center", gap: "8px" }}
-          >
-            <Icon name="arrow-prev" size="14" />
-            <span>Back to Bookings</span>
-          </Link>
-          <h1 className={cn("h2", styles.title)} style={{ marginTop: "16px" }}>{booking.title}</h1>
+        <header className={styles.header} style={{ marginTop: "8px", marginBottom: "16px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
+            <Link
+              to={sourceTab ? `/bookings/${sourceTab}` : "/bookings"}
+              className={cn("button-stroke", "button-small", styles.backButton)}
+              style={{ display: "inline-flex", alignItems: "center", gap: "8px", flexShrink: 0 }}
+            >
+              <Icon name="arrow-prev" size="14" />
+              <span>Back to Bookings</span>
+            </Link>
+            <h1 className={cn("h2", styles.title)}>{booking.title}</h1>
+          </div>
           {booking.rating > 0 && (
             <div className={styles.ratingRow}>
               <Rating className={styles.rating} rating={booking.rating} readonly={true} />
@@ -3816,6 +3818,18 @@ const ViewDetails = () => {
                   {booking.isEventOrder ? "Event Date" : booking.stayData ? "Check-in Date" : "Reservation Date"}
                 </div>
                 <div className={styles.summaryValue}>{booking.reservationDate}</div>
+              </div>
+            )}
+            {booking.stayData && (booking.originalData?.checkOutDate || booking.stayData?.checkOutDate || booking.endDate) && (
+              <div className={styles.summaryItem}>
+                <div className={styles.summaryLabel}>Check-out Date</div>
+                <div className={styles.summaryValue}>
+                  {booking.originalData?.checkOutDate
+                    ? formatDate(booking.originalData.checkOutDate)
+                    : booking.stayData?.checkOutDate
+                      ? formatDate(booking.stayData.checkOutDate)
+                      : booking.endDate}
+                </div>
               </div>
             )}
             {(booking.startTime || booking.endTime) && (

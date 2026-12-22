@@ -79,7 +79,38 @@ const joinLocationParts = (...parts) => {
 // Booking cards display only the district and state supplied by the API.
 const resolveListingLocation = (data) => {
   if (!data || typeof data !== "object") return "";
-  return joinLocationParts(data.district, data.state);
+  const meetingLocation = joinLocationParts(data.meetingDistrict, data.meetingState);
+  if (meetingLocation) return meetingLocation;
+  const venueLocation = joinLocationParts(data.venueDistrict || data.venueDistric, data.venueState);
+  if (venueLocation) return venueLocation;
+  const districtState = joinLocationParts(data.district, data.state);
+  if (districtState) return districtState;
+  const cityState = joinLocationParts(data.city, data.state);
+  if (cityState) return cityState;
+  const cityCountry = joinLocationParts(data.city, data.country);
+  if (cityCountry) return cityCountry;
+  if (typeof data.location === "string" && data.location.trim()) return data.location.trim();
+  if (data.location && typeof data.location === "object") {
+    const nested =
+      joinLocationParts(data.location.district || data.location.city, data.location.state || data.location.country) ||
+      data.location.label ||
+      data.location.address;
+    if (nested) return nested;
+  }
+  return (
+    data.fullAddress ||
+    data.address ||
+    data.venueAddress ||
+    data.venueName ||
+    data.placeName ||
+    data.meetingDistrict ||
+    data.meetingState ||
+    data.district ||
+    data.city ||
+    data.state ||
+    data.country ||
+    ""
+  );
 };
 
 const getCancellationReasonText = (reason) =>
@@ -565,7 +596,22 @@ const transformBookingData = (apiBooking, listingData = null, eventData = null, 
 
   // For event orders, check event location first
   if (isEventOrder) {
-    if (eventDetails?.fullVenueAddress) {
+    const eventDistrict =
+      eventDetails?.venueDistrict ||
+      eventDetails?.venueDistric ||
+      apiBooking?.eventDetails?.venueDistrict ||
+      apiBooking?.eventDetails?.venueDistric ||
+      apiBooking?.venueDistrict ||
+      apiBooking?.venueDistric;
+    const eventState =
+      eventDetails?.venueState ||
+      apiBooking?.eventDetails?.venueState ||
+      apiBooking?.venueState;
+    const joinedEventLocation = joinLocationParts(eventDistrict, eventState);
+
+    if (joinedEventLocation) {
+      location = joinedEventLocation;
+    } else if (eventDetails?.fullVenueAddress) {
       location = eventDetails.fullVenueAddress;
     } else if (eventDetails?.venueFullAddress) {
       location = eventDetails.venueFullAddress;

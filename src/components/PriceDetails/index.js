@@ -130,6 +130,29 @@ const PriceDetails = ({
                 }
 
                 if (item?.subtitle) {
+                  const matchedAddons =
+                    typeof item.subtitle === "string" && /add-?ons/i.test(item.title || "")
+                      ? item.subtitle.match(/[^—]+—\s*(?:[A-Za-z₹$€£]+\s*)?[\d,.]+/g)
+                      : null;
+                  if (matchedAddons && matchedAddons.length > 0) {
+                    return (
+                      <div className={styles.priceDetailsStack}>
+                        <span className={styles.mainLabel}>{item.title}</span>
+                        <div className={styles.calculationLabel} style={{ display: "grid", gridTemplateColumns: "minmax(110px, auto) auto 1fr", gap: "2px 8px", alignItems: "baseline" }}>
+                          {matchedAddons.map((entry, idx) => {
+                            const [namePart, pricePart] = entry.split("—").map((p) => p.trim());
+                            return (
+                              <React.Fragment key={idx}>
+                                <span>{namePart}</span>
+                                <span>—</span>
+                                <span>{pricePart}</span>
+                              </React.Fragment>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  }
                   return (
                     <div className={styles.priceDetailsStack}>
                       <span className={styles.mainLabel}>{item.title}</span>

@@ -175,7 +175,7 @@ const Item = ({ className, item, row, car, hidePrice, hideWishlist }) => {
             {item.categoryText}
           </div>
         )}
-        {item.dateBadge && (
+        {!item.categoryText && item.dateBadge && (
           <div className={styles.dateBadge}>
             <span className={styles.day}>{item.dateBadge.day}</span>
             <span className={styles.month}>{item.dateBadge.month}</span>

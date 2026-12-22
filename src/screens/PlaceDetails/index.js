@@ -406,9 +406,38 @@ function SHdr({ idx, label }) {
 
 
 /* ─── PLACE SECTIONS ─────────── */
+function useLightboxHistory(isOpen, setIsOpen) {
+  const pushedRef = useRef(false);
+
+  useEffect(() => {
+    if (!isOpen) {
+      if (pushedRef.current && window.history.state?.placeLightbox) {
+        pushedRef.current = false;
+        window.history.back();
+      }
+      return;
+    }
+
+    pushedRef.current = true;
+    window.history.pushState({ placeLightbox: true }, "");
+
+    const handlePopState = () => {
+      pushedRef.current = false;
+      setIsOpen(false);
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, [isOpen, setIsOpen]);
+}
+
 function PlaceHero({ place, galleryItems, id }) {
   const { theme, tokens: { A, AH, AL, FG, W, B, BG, M, S } } = useTheme();
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  useLightboxHistory(lightboxOpen, setLightboxOpen);
+  useLightboxHistory(lightboxOpen, setLightboxOpen);
   const [activeIdx, setActiveIdx] = useState(0);
   const carouselControlRef = useRef(null);
 
@@ -667,23 +696,6 @@ function PlaceHero({ place, galleryItems, id }) {
               <span>{locationString}</span>
             </div>
           )}
-
-          {/* Short Excerpt / Description snippet */}
-          <p
-            style={{
-              fontSize: 14,
-              lineHeight: 1.65,
-              color: isDark ? "rgba(235, 235, 230, 0.78)" : M,
-              margin: "0 0 26px 0",
-              maxWidth: 480,
-              display: "-webkit-box",
-              WebkitLineClamp: 3,
-              WebkitBoxOrient: "vertical",
-              overflow: "hidden"
-            }}
-          >
-            {shortSnippet}
-          </p>
 
           {/* Action Row: Favorite, Share, View All Photos */}
           <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 12, marginTop: 12 }}>
@@ -3117,6 +3129,7 @@ function MobileHero({ place, galleryItems, id }) {
 
   const [activePhoto, setActivePhoto] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  useLightboxHistory(lightboxOpen, setLightboxOpen);
 
   const images = useMemo(
     () => galleryItems && galleryItems.length ? galleryItems : ["https://picsum.photos/seed/destination/800/1000"],
@@ -3537,6 +3550,7 @@ function MobileAbout({ place, hostData, hostAvatar }) {
 function MobileGallery({ galleryItems }) {
   const { tokens: { B, S, W, A } } = useTheme();
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  useLightboxHistory(lightboxOpen, setLightboxOpen);
   const [activeIdx, setActiveIdx] = useState(0);
 
   if (!galleryItems || galleryItems.length === 0) return null;
