@@ -9,7 +9,8 @@ import {
   Phone, Clock, FileText, MapPin, ChevronDown, CheckCircle, Info, Building,
   ArrowRight, ShieldCheck, Mail, Globe, Map, Navigation, ArrowDown, Car, AirVent,
   Users, DoorOpen, Bed, Bath, Maximize, Calendar, Star, Share2, Heart, ArrowLeft,
-  Tv, Coffee, ChevronLeft, ChevronRight, Plus, Minus, Check, Camera, Home, SearchX, X
+  Tv, Coffee, ChevronLeft, ChevronRight, Plus, Minus, Check, Camera, Home, SearchX, X,
+  Flame, Bell, Trees
 } from "lucide-react";
 import moment from "moment";
 import cn from "classnames";
@@ -1781,6 +1782,14 @@ function StayAmenities({ stay }) {
     "tv": Tv, "television": Tv,
     "coffee": Coffee, "tea": Coffee,
     "room": DoorOpen, "bed": Bed,
+    "campfire": Flame, "bonfire": Flame, "fireplace": Flame, "fire": Flame,
+    "alarm": Bell, "bell": Bell,
+    "family": Users, "couple": Users, "group": Users, "kid": Users,
+    "nature": Trees, "forest": Trees, "garden": Trees, "park": Trees, "outdoor": Trees,
+    "mountain": Map, "hill": Map, "view": Map,
+    "bath": Bath, "shower": Bath, "toilet": Bath,
+    "housekeeping": Sparkles, "clean": Sparkles,
+    "24-hour": Clock, "24 hour": Clock,
   };
 
   const getIcon = (label) => {
