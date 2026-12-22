@@ -1856,6 +1856,49 @@ function StayAmenities({ stay }) {
                   </p>
                 )}
               </div>
+              {(stay?.checkInTime || stay?.checkOutTime) && (
+                <div
+                  style={{
+                    display: "inline-flex",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: isMobile ? 16 : 28,
+                    marginTop: 24,
+                    padding: isMobile ? "12px 18px" : "14px 28px",
+                    background: S,
+                    border: `1px solid ${B}`,
+                    borderRadius: 14,
+                    maxWidth: "100%",
+                  }}
+                >
+                  {stay?.checkInTime && (
+                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                      <Clock size={16} color={A} />
+                      <span style={{ fontSize: 13, color: M, fontWeight: 500, fontFamily: '"Inter", sans-serif' }}>
+                        Check-in:
+                      </span>
+                      <span style={{ fontSize: 14, color: FG, fontWeight: 600, fontFamily: '"Inter", sans-serif' }}>
+                        {stay.checkInTime}
+                      </span>
+                    </div>
+                  )}
+                  {stay?.checkInTime && stay?.checkOutTime && (
+                    <div style={{ width: 1, height: 18, background: B, display: isMobile ? "none" : "block" }} />
+                  )}
+                  {stay?.checkOutTime && (
+                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                      <Clock size={16} color={A} />
+                      <span style={{ fontSize: 13, color: M, fontWeight: 500, fontFamily: '"Inter", sans-serif' }}>
+                        Check-out:
+                      </span>
+                      <span style={{ fontSize: 14, color: FG, fontWeight: 600, fontFamily: '"Inter", sans-serif' }}>
+                        {stay.checkOutTime}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
             </Rev>
 
             {/* 3. Full-Width Amenities Grid Section (Facilities & Services) */}
