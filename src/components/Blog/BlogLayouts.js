@@ -577,13 +577,7 @@ export function Layout2EditorialMagazine({ post }) {
         </motion.div>
 
         <div className="l2-content-grid">
-          <div className="l2-sidebar">
-            {post.image && (
-              <div style={{ marginBottom: '40px' }}>
-                <img src={post.image} alt={post.title || "Content"} style={{ width: '100%', borderRadius: '20px', objectFit: 'cover' }} />
-              </div>
-            )}
-            
+          <div className="l2-sidebar" style={{ paddingTop: '8px' }}>
             {post.tags && post.tags.length > 0 && (
               <>
                 <div className="l2-sidebar-title">Tags</div>
