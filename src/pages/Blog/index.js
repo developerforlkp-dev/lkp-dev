@@ -82,6 +82,8 @@ export default function Blog() {
           --blog-title-color: #001F3F;
           --blog-desc-color: #4b5563;
           --blog-quote-color: #001F3F;
+          --blog-skeleton-bg: #e5e7eb;
+          --blog-skeleton-border: #e5e7eb;
         }
         
         /* Global Dark Mode Triggers */
@@ -92,6 +94,8 @@ export default function Blog() {
           --blog-title-color: #ffffff;
           --blog-desc-color: #d1d5db;
           --blog-quote-color: #ffffff;
+          --blog-skeleton-bg: #1f2937;
+          --blog-skeleton-border: #374151;
         }
 
         .blog-page-root img {
