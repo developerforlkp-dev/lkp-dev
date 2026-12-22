@@ -311,6 +311,7 @@
 
 .searchField
     flex: 1
+    min-width: 0
     display: flex
     align-items: center
     gap: 12px
@@ -391,6 +392,10 @@
     color: $n2
     outline: none
     padding: 0
+    width: 100%
+    white-space: nowrap
+    overflow: hidden
+    text-overflow: ellipsis
     &::placeholder
         color: $n4
         +dark
