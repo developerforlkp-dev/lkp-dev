@@ -668,23 +668,6 @@ function PlaceHero({ place, galleryItems, id }) {
             </div>
           )}
 
-          {/* Short Excerpt / Description snippet */}
-          <p
-            style={{
-              fontSize: 14,
-              lineHeight: 1.65,
-              color: isDark ? "rgba(235, 235, 230, 0.78)" : M,
-              margin: "0 0 26px 0",
-              maxWidth: 480,
-              display: "-webkit-box",
-              WebkitLineClamp: 3,
-              WebkitBoxOrient: "vertical",
-              overflow: "hidden"
-            }}
-          >
-            {shortSnippet}
-          </p>
-
           {/* Action Row: Favorite, Share, View All Photos */}
           <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 12, marginTop: 12 }}>
             <Favorite itemType="place" itemId={id}>
