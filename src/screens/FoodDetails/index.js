@@ -1846,7 +1846,10 @@ function ReservationNoir({ food, hostData, hostAvatar }) {
                         transition: "all 0.25s ease"
                       }}
                     >
-                      <Globe size={15} /> Website
+                      <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+                        <Globe size={15} style={{ flexShrink: 0 }} />
+                        <span>Website</span>
+                      </span>
                     </motion.a>
                   )}
                   {instaHandle && (
@@ -1875,7 +1878,10 @@ function ReservationNoir({ food, hostData, hostAvatar }) {
                         transition: "all 0.25s ease"
                       }}
                     >
-                      <Instagram size={15} /> Instagram
+                      <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+                        <Instagram size={15} style={{ flexShrink: 0 }} />
+                        <span>Instagram</span>
+                      </span>
                     </motion.a>
                   )}
                 </div>
