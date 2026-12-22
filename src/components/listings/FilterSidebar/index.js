@@ -27,10 +27,10 @@ const amenities = [
 ];
 
 const mealPlans = [
-  { id: "ep", label: "EP" },
-  { id: "cp", label: "CP" },
-  { id: "map", label: "MAP" },
-  { id: "ap", label: "AP" },
+  { id: "ep", label: "Room Only" },
+  { id: "cp", label: "Breakfast Included" },
+  { id: "map", label: "Breakfast + Dinner" },
+  { id: "ap", label: "All Meals Included" },
 ];
 
 const ratings = [
