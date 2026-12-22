@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import cn from "classnames";
 import styles from "./CheckoutComplete.module.sass";
-import Control from "../../components/Control";
 import CheckoutSlider from "./CheckoutSlider";
 import CheckoutCompleteComponent from "../../components/CheckoutComplete";
 import { getStayDetails } from "../../utils/api";
@@ -573,17 +573,16 @@ const CheckoutComplete = () => {
   }, [booking]);
 
   return (
-    <div className={cn("section-mb80", styles.section)}>
+    <div className={styles.section}>
       <div className={cn("container", styles.container)}>
-        <Control
-          className={styles.control}
-          urlHome="/"
-          breadcrumbs={breadcrumbs}
-          backUrl="/"
-        />
         <div className={styles.row}>
           <div className={styles.col}>
             <CheckoutSlider className={styles.slider} gallery={gallery} />
+            <div className={styles.leftBookingsWrap}>
+              <Link className={cn("button-stroke", styles.leftBookingsBtn)} to="/bookings">
+                Your bookings
+              </Link>
+            </div>
           </div>
           <div className={styles.col}>
             <CheckoutCompleteComponent

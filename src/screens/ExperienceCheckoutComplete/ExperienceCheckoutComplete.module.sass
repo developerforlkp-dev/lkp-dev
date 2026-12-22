@@ -1,32 +1,35 @@
 @import ../../styles/helpers
 
 .section
+    min-height: calc(100vh - 96px)
+    display: flex
+    align-items: center
+    padding: 24px 0
+    +t
+        min-height: auto
+        display: block
+        padding: 24px 0 40px
     +m
-        padding-top: 24px
+        padding: 16px 0 32px
     &.directBookingSection
-        padding-top: 48px
+        padding-top: 24px
         +m
-            padding-top: 24px
+            padding-top: 16px
 
 .container
-    max-width: 1440px
+    max-width: 1200px
+    width: 100%
     +w
-        padding: 0 40px
+        padding: 0 32px
     +t
-        padding: 0
+        padding: 0 24px
     +m
-        padding: 0 8px
-
-.control
-    margin-bottom: 80px
-    +t
-        margin-bottom: 64px
-    +m
-        display: none
+        padding: 0 12px
 
 .row
     display: flex
-    align-items: flex-start
+    flex-direction: row-reverse
+    align-items: center
     margin: 0 -16px
     +t
         display: block
@@ -43,12 +46,21 @@
         +m
             display: none
     &:nth-child(2)
-        padding-left: 48px
+        padding-right: 48px
         +d
-            padding-left: 0
+            padding-right: 0
     &:not(:last-child)
         +t
             margin-bottom: 48px
         +m
             margin-bottom: 0
+
+.leftBookingsWrap
+    margin-top: 16px
+    display: flex
+    justify-content: center
+
+.leftBookingsBtn
+    width: 100%
+    max-width: 280px
 

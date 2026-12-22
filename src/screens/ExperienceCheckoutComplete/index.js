@@ -1,13 +1,11 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import cn from "classnames";
 import styles from "./ExperienceCheckoutComplete.module.sass";
-import Control from "../../components/Control";
 import CheckoutSlider from "./CheckoutSlider";
 import CheckoutComplete from "../../components/CheckoutComplete";
 import { getEventDetails, getHostContent, getStayDetails } from "../../utils/api";
 import { getEventHost } from "../../utils/eventHost";
-import { buildExperienceUrl } from "../../utils/experienceUrl";
 import { isDirectBookingPathOrState } from "../../utils/directBooking";
 
 const formatImageUrl = (url) => {
@@ -90,37 +88,6 @@ const ExperienceCheckoutComplete = ({ isDirectBooking: isDirectBookingProp = fal
       Boolean(location.state?.isDirectBooking)
     );
   }, [isDirectBookingProp, location, booking]);
-
-  const breadcrumbs = useMemo(() => {
-    let bookingDetailsUrl = "/experience-product";
-    const isEventBooking = Boolean(booking?.eventId);
-    const isStayBooking = Boolean(booking?.stayId || booking?.isStay || booking?.checkInDate);
-
-    if (booking?.returnTo) {
-      bookingDetailsUrl = booking.returnTo;
-    } else if (isEventBooking && booking?.eventId) {
-      bookingDetailsUrl = `/event?id=${booking.eventId}`;
-    } else if (isStayBooking && booking?.stayId) {
-      bookingDetailsUrl = `/stay-details?id=${booking.stayId}`;
-    } else if (booking?.listingId) {
-      bookingDetailsUrl = buildExperienceUrl(booking?.listingTitle || "experience", booking.listingId);
-    } else if (isStayBooking) {
-      bookingDetailsUrl = "/stay-details";
-    }
-
-    return [
-      {
-        title: booking?.listingTitle || "Experience Details",
-        url: bookingDetailsUrl,
-      },
-      {
-        title: "Confirm and pay",
-      },
-      {
-        title: "Checkout completed",
-      },
-    ];
-  }, [booking]);
 
   useEffect(() => {
     try {
@@ -515,14 +482,6 @@ const ExperienceCheckoutComplete = ({ isDirectBooking: isDirectBookingProp = fal
         icon: "hand-cart",
       },
       {
-        title: "Date:",
-        content:
-          booking?.bookingSummary?.date ||
-          booking?.selectedDate ||
-          "—",
-        icon: "calendar",
-      },
-      {
         title: (paymentFailed || isDirectBooking) ? "Amount to pay:" : "Amount paid:",
         content: paymentFailed ? (amountPaid !== "—" ? amountPaid : "—") : amountPaid,
         icon: "receipt",
@@ -595,7 +554,7 @@ const ExperienceCheckoutComplete = ({ isDirectBooking: isDirectBookingProp = fal
 
     return [
       {
-        title: "Date",
+        title: "Reservation Date",
         content:
           booking?.bookingSummary?.date ||
           booking?.selectedDate ||
@@ -613,19 +572,18 @@ const ExperienceCheckoutComplete = ({ isDirectBooking: isDirectBookingProp = fal
   }, [booking]);
 
   return (
-    <div className={cn("section-mb80", styles.section, { [styles.directBookingSection]: isDirectBooking })}>
+    <div className={cn(styles.section, { [styles.directBookingSection]: isDirectBooking })}>
       <div className={cn("container", styles.container)}>
-        {!isDirectBooking && (
-          <Control
-            className={styles.control}
-            urlHome="/"
-            breadcrumbs={breadcrumbs}
-            backUrl="/"
-          />
-        )}
         <div className={styles.row}>
           <div className={styles.col}>
             <CheckoutSlider className={styles.slider} gallery={gallery} />
+            {!isDirectBooking && (
+              <div className={styles.leftBookingsWrap}>
+                <Link className={cn("button-stroke", styles.leftBookingsBtn)} to="/bookings">
+                  Your bookings
+                </Link>
+              </div>
+            )}
           </div>
           <div className={styles.col}>
             <CheckoutComplete

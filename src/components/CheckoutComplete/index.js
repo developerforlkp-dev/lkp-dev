@@ -521,7 +521,7 @@ const CheckoutComplete = ({
       <div className={styles.btns}>
         {paymentFailed ? (
           <>
-            <Link className={cn("button-stroke", styles.button)} to="/bookings">
+            <Link className={cn("button-stroke", styles.button, styles.mobileOnlyBookings)} to="/bookings">
               Your bookings
             </Link>
             {onRetryPayment && (
@@ -537,7 +537,7 @@ const CheckoutComplete = ({
         ) : (
           <>
             {!isDirectBooking ? (
-              <Link className={cn("button-stroke", styles.button)} to="/bookings">
+              <Link className={cn("button-stroke", styles.button, styles.mobileOnlyBookings)} to="/bookings">
                 Your bookings
               </Link>
             ) : (
