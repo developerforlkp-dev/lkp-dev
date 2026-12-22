@@ -3,7 +3,7 @@ import cn from "classnames";
 import styles from "./Details.module.sass";
 import Icon from "../../../../components/Icon";
 
-const Details = ({ className, host, businessInterests }) => {
+const Details = ({ className, host, businessInterests, totalListings = 0 }) => {
   const hostBio = typeof host?.bio === "string" ? host.bio.trim() : "";
 
   const formattedInterests = Array.isArray(businessInterests)
@@ -19,20 +19,30 @@ const Details = ({ className, host, businessInterests }) => {
       <h2 className={styles.title} id="about-host-heading">About Host</h2>
       <div className={styles.layout}>
         {hostBio && <p className={styles.content}>{hostBio}</p>}
-        {formattedInterests.length > 0 && (
-          <dl className={styles.options}>
-            <dt className={styles.category}>
-              <Icon name="route" size="20" />
-              Interests
-            </dt>
-            <dd className={styles.text}>
-              <ul className={styles.interests}>
-                {formattedInterests.map((interest, index) => (
-                  <li key={index}>{interest}</li>
-                ))}
-              </ul>
-            </dd>
-          </dl>
+        {(formattedInterests.length > 0 || totalListings > 0) && (
+          <div className={styles.metaRow}>
+            {totalListings > 0 && (
+              <div className={styles.totalListingsBadge}>
+                <span className={styles.totalListingsCount}>{totalListings}</span>
+                <span>{totalListings === 1 ? "Total Listing" : "Total Listings"}</span>
+              </div>
+            )}
+            {formattedInterests.length > 0 && (
+              <dl className={styles.options}>
+                <dt className={styles.category}>
+                  <Icon name="route" size="18" />
+                  Interests
+                </dt>
+                <dd className={styles.text}>
+                  <ul className={styles.interests}>
+                    {formattedInterests.map((interest, index) => (
+                      <li key={index}>{interest}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </dl>
+            )}
+          </div>
         )}
       </div>
     </section>

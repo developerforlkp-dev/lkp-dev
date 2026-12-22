@@ -327,6 +327,10 @@ const Main = ({ hostId, onLoadingChange }) => {
           className={styles.details}
           host={host}
           businessInterests={businessInterests}
+          totalListings={Object.values(tabListings || {}).reduce(
+            (sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0),
+            0
+          )}
         />
         <List className={styles.list} listingsByType={tabListings} hostName={hostName} />
       </div>

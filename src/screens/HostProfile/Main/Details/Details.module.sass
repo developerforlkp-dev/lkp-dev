@@ -1,14 +1,15 @@
 @import ../../../../styles/helpers
 
 .details
-    padding: 32px 40px
-    background: $n8
-    border: 1px solid $n6
-    border-radius: 24px
+    padding: 8px 0 24px
+    background: transparent
+    border: none
+    border-bottom: 1px solid $n6
+    border-radius: 0
     +t
-        padding: 28px
+        padding: 8px 0 20px
     +dark
-        background: $n2
+        background: transparent
         border-color: $n3
 
 .title
@@ -33,11 +34,11 @@
 
 .options
     margin: 0
-    padding: 20px 24px
-    border-radius: 16px
-    background: $n7
+    padding: 0
+    border-radius: 0
+    background: transparent
     +dark
-        background: $n1
+        background: transparent
 
 .category
     display: flex
@@ -74,3 +75,28 @@
         +dark
             border-color: $n3
             background: $n2
+
+.metaRow
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 16px 28px
+
+.totalListingsBadge
+    display: inline-flex
+    align-items: center
+    gap: 8px
+    padding: 8px 16px
+    border-radius: 999px
+    background: rgba($p1, 0.1)
+    border: 1px solid rgba($p1, 0.28)
+    color: $p1
+    font-size: 13px
+    font-weight: 600
+    +dark
+        background: rgba($p1, 0.16)
+        border-color: rgba($p1, 0.35)
+
+.totalListingsCount
+    font-size: 15px
+    font-weight: 800
