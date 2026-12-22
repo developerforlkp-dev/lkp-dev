@@ -1547,7 +1547,22 @@ function Hero({ event, heroRef }) {
                         textTransform: "uppercase",
                         transition: "all 0.3s"
                       }}>
-                        {dateMonth}
+                        {(() => {
+                          const rawStart = event?.startDate || event?.start_date;
+                          const rawEnd = event?.endDate || event?.end_date;
+                          if (!rawStart || !rawEnd) return dateMonth;
+                          const s = new Date(rawStart);
+                          const e = new Date(rawEnd);
+                          if (Number.isNaN(s.getTime()) || Number.isNaN(e.getTime())) return dateMonth;
+                          if (s.getMonth() === e.getMonth() && s.getFullYear() === e.getFullYear()) return dateMonth;
+                          const startM = s.toLocaleString("en-US", { month: "short" }).toUpperCase();
+                          const endM = e.toLocaleString("en-US", { month: "short" }).toUpperCase();
+                          return (
+                            <span style={{ fontSize: "8px", letterSpacing: "0.04em" }}>
+                              {startM}–{endM}
+                            </span>
+                          );
+                        })()}
                       </span>
                       <span style={{
                         fontSize: "22px",
@@ -1558,7 +1573,20 @@ function Hero({ event, heroRef }) {
                         fontFamily: "var(--font-fraunces, Georgia, serif)",
                         transition: "color 0.3s"
                       }}>
-                        {dateDay}
+                        {(() => {
+                          const rawStart = event?.startDate || event?.start_date;
+                          const rawEnd = event?.endDate || event?.end_date;
+                          if (!rawStart || !rawEnd) return dateDay;
+                          const s = new Date(rawStart);
+                          const e = new Date(rawEnd);
+                          if (Number.isNaN(s.getTime()) || Number.isNaN(e.getTime())) return dateDay;
+                          if (s.toDateString() === e.toDateString()) return dateDay;
+                          return (
+                            <span style={{ fontSize: "14px", letterSpacing: "-0.02em" }}>
+                              {s.getDate()}–{e.getDate()}
+                            </span>
+                          );
+                        })()}
                       </span>
                     </div>
 
@@ -1568,7 +1596,18 @@ function Hero({ event, heroRef }) {
                         {displayTime}
                       </span>
                       <span style={{ fontSize: "11px", color: M, fontWeight: 555 }}>
-                        {date}
+                        {(() => {
+                          const rawStart = event?.startDate || event?.start_date;
+                          const rawEnd = event?.endDate || event?.end_date;
+                          if (!rawStart || !rawEnd) return date;
+                          const s = new Date(rawStart);
+                          const e = new Date(rawEnd);
+                          if (Number.isNaN(s.getTime()) || Number.isNaN(e.getTime())) return date;
+                          if (s.toDateString() === e.toDateString()) return date;
+                          const pad = (n) => String(n).padStart(2, "0");
+                          const endFormatted = `${pad(e.getDate())}.${pad(e.getMonth() + 1)}.${e.getFullYear()}`;
+                          return `${date} – ${endFormatted}`;
+                        })()}
                       </span>
                     </div>
                   </>
