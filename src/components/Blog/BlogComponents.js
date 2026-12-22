@@ -179,7 +179,7 @@ export function Hero({ posts = [], loading = false }) {
       {/* Mobile Background Image (Hidden on Desktop) */}
       <div className="absolute inset-0 z-0 hero-mobile-bg lg:hidden">
         {loading ? (
-           <div className="absolute inset-0 w-full h-full bg-gray-200 animate-pulse" />
+           <div className="absolute inset-0 w-full h-full animate-pulse" style={{ backgroundColor: 'var(--blog-skeleton-bg, #e5e7eb)' }} />
         ) : (
           heroImages.map((img, idx) => (
             <img 
@@ -243,7 +243,7 @@ export function Hero({ posts = [], loading = false }) {
           className="hero-img-1"
         >
           {loading ? (
-             <div className="w-full h-full bg-gray-200 animate-pulse" />
+             <div className="w-full h-full animate-pulse" style={{ backgroundColor: 'var(--blog-skeleton-bg, #e5e7eb)' }} />
           ) : (
             <img 
               src={heroImages[0]} 
@@ -261,7 +261,7 @@ export function Hero({ posts = [], loading = false }) {
           className="hero-img-2"
         >
           {loading ? (
-             <div className="w-full h-full bg-gray-200 animate-pulse" />
+             <div className="w-full h-full animate-pulse" style={{ backgroundColor: 'var(--blog-skeleton-bg, #e5e7eb)' }} />
           ) : (
             <img 
               src={heroImages[1]} 
@@ -279,7 +279,7 @@ export function Hero({ posts = [], loading = false }) {
           className="hero-img-3"
         >
           {loading ? (
-             <div className="w-full h-full bg-gray-200 animate-pulse" />
+             <div className="w-full h-full animate-pulse" style={{ backgroundColor: 'var(--blog-skeleton-bg, #e5e7eb)' }} />
           ) : (
             <img 
               src={heroImages[2]} 
@@ -518,24 +518,24 @@ export function BlogGridSkeleton() {
       >
         {skeletonArray.map((_, index) => (
           <div key={index} style={{ marginBottom: '56px' }} className="animate-pulse flex flex-col group cursor-pointer">
-            <div className="bg-gray-200 w-full rounded-[24px] mb-5 h-[240px]"></div>
+            <div className="w-full rounded-[24px] mb-5 h-[240px]" style={{ backgroundColor: 'var(--blog-skeleton-bg, #e5e7eb)' }}></div>
             
             <div className="flex flex-col flex-1" style={{ padding: '0 12px', marginTop: '28px' }}>
-              <div className="bg-gray-200 h-3 w-16 mb-4 rounded"></div>
+              <div className="h-3 w-16 mb-4 rounded" style={{ backgroundColor: 'var(--blog-skeleton-bg, #e5e7eb)' }}></div>
               
-              <div className="bg-gray-200 h-6 w-3/4 mb-3 rounded"></div>
-              <div className="bg-gray-200 h-6 w-1/2 mb-6 rounded"></div>
+              <div className="h-6 w-3/4 mb-3 rounded" style={{ backgroundColor: 'var(--blog-skeleton-bg, #e5e7eb)' }}></div>
+              <div className="h-6 w-1/2 mb-6 rounded" style={{ backgroundColor: 'var(--blog-skeleton-bg, #e5e7eb)' }}></div>
               
-              <div className="bg-gray-200 h-3 w-full mb-2 rounded"></div>
-              <div className="bg-gray-200 h-3 w-full mb-2 rounded"></div>
-              <div className="bg-gray-200 h-3 w-4/5 mb-8 rounded"></div>
+              <div className="h-3 w-full mb-2 rounded" style={{ backgroundColor: 'var(--blog-skeleton-bg, #e5e7eb)' }}></div>
+              <div className="h-3 w-full mb-2 rounded" style={{ backgroundColor: 'var(--blog-skeleton-bg, #e5e7eb)' }}></div>
+              <div className="h-3 w-4/5 mb-8 rounded" style={{ backgroundColor: 'var(--blog-skeleton-bg, #e5e7eb)' }}></div>
               
-              <div className="flex items-center justify-between mt-auto" style={{ borderTop: '1px solid #e5e7eb', paddingTop: '24px', marginTop: '24px' }}>
+              <div className="flex items-center justify-between mt-auto" style={{ borderTop: '1px solid var(--blog-skeleton-border, #e5e7eb)', paddingTop: '24px', marginTop: '24px' }}>
                 <div className="flex gap-2 w-1/2">
-                   <div className="bg-gray-200 h-3 w-12 rounded"></div>
-                   <div className="bg-gray-200 h-3 w-12 rounded"></div>
+                   <div className="h-3 w-12 rounded" style={{ backgroundColor: 'var(--blog-skeleton-bg, #e5e7eb)' }}></div>
+                   <div className="h-3 w-12 rounded" style={{ backgroundColor: 'var(--blog-skeleton-bg, #e5e7eb)' }}></div>
                 </div>
-                <div className="bg-gray-200 h-8 w-8 rounded-full"></div>
+                <div className="h-8 w-8 rounded-full" style={{ backgroundColor: 'var(--blog-skeleton-bg, #e5e7eb)' }}></div>
               </div>
             </div>
           </div>

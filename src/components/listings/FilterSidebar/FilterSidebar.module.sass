@@ -301,12 +301,16 @@
 
 .categoryChip
     padding: 6px 12px
-    border-radius: 100px
+    border-radius: 18px
     border: 1.5px solid $n6
     background: transparent
     +caption-bold-2
     color: $n4
-    white-space: nowrap
+    max-width: 100%
+    white-space: normal
+    text-align: left
+    overflow-wrap: anywhere
+    line-height: 1.35
     transition: all .2s cubic-bezier(0.4, 0, 0.2, 1)
     +dark
         border-color: rgba($n3, 0.6)

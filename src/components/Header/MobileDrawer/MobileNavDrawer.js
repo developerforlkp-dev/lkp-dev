@@ -18,6 +18,16 @@ const MobileNavDrawer = ({
 }) => {
   const scrollRef = useRef(null);
   const themeToggleRef = useRef(null);
+  const isTogglingThemeRef = useRef(false);
+
+  const handleThemeToggle = () => {
+    if (isTogglingThemeRef.current) return;
+    isTogglingThemeRef.current = true;
+    darkMode.toggle(themeToggleRef.current);
+    setTimeout(() => {
+      isTogglingThemeRef.current = false;
+    }, 450);
+  };
   const [avatar, setAvatar] = React.useState("");
 
   const loadAvatar = useCallback(() => {
@@ -197,7 +207,7 @@ const MobileNavDrawer = ({
           {/* Dark mode toggle */}
           <button
             className={styles.themeRow}
-            onClick={() => darkMode.toggle(themeToggleRef.current)}
+            onClick={handleThemeToggle}
             aria-label={darkMode.value ? "Switch to light mode" : "Switch to dark mode"}
           >
             <span className={styles.themeLabel}>
