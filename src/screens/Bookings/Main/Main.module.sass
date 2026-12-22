@@ -1192,10 +1192,16 @@ button.actionButton.button.button-small
 
     .actions > .actionButton
         gap: 6px !important
-        padding: 0 8px !important
-        font-size: 12px !important
+        padding: 0 12px !important
+        height: 40px !important
+        border-radius: 12px !important
+        font-size: 13px !important
         justify-content: center !important
         align-items: center !important
+        &:global(.button-stroke)
+            border: 1.5px solid $n6 !important
+            +dark
+                border-color: $n3 !important
 
     .actions .actionIcon
         margin: 0 !important
