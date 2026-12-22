@@ -873,7 +873,9 @@ function MobileHero({ event, heroRef }) {
   const { theme, tokens: { A, W, FG, M, B } } = useTheme();
 
   const title = event?.title || "SOLSTICE";
-  const date = event?.startDate ? event.startDate.split('-').reverse().join('.') : "21.06.26";
+  const startDateStr = event?.startDate ? event.startDate.split('-').reverse().join('.') : "21.06.26";
+  const endDateStr = event?.endDate && event.endDate !== event.startDate ? event.endDate.split('-').reverse().join('.') : null;
+  const date = endDateStr ? `${startDateStr} - ${endDateStr}` : startDateStr;
   const venueStr = event?.venueFullAddress || "Mumbai";
 
   const getVenueParts = () => {
@@ -896,6 +898,15 @@ function MobileHero({ event, heroRef }) {
       const d = new Date(event.startDate);
       const day = String(d.getDate()).padStart(2, '0');
       const month = d.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+      if (event?.endDate && event.endDate !== event.startDate) {
+        const dEnd = new Date(event.endDate);
+        const endDay = String(dEnd.getDate()).padStart(2, '0');
+        const endMonth = dEnd.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+        return {
+          day: `${day}-${endDay}`,
+          month: month === endMonth ? month : `${month}-${endMonth}`
+        };
+      }
       return { day, month };
     } catch (err) {
       return { day: "08", month: "JUN" };
@@ -1105,12 +1116,12 @@ function MobileHero({ event, heroRef }) {
             flexShrink: 0,
             border: `1px solid ${B}`
           }}>
-            <span style={{ fontSize: 9, fontWeight: 800, background: A, color: W, width: "100%", textAlign: "center", padding: "4px 0", letterSpacing: "0.1em" }}>{dateMonth}</span>
-            <span style={{ fontSize: 16, fontWeight: 800, color: FG, marginTop: 2 }}>{dateDay}</span>
+            <span style={{ fontSize: dateMonth.includes('-') ? 7.5 : 9, fontWeight: 800, background: A, color: W, width: "100%", textAlign: "center", padding: "4px 2px", letterSpacing: dateMonth.includes('-') ? "0.02em" : "0.1em", whiteSpace: "nowrap" }}>{dateMonth}</span>
+            <span style={{ fontSize: dateDay.includes('-') ? 12 : 16, fontWeight: 800, color: FG, marginTop: dateDay.includes('-') ? 5 : 2 }}>{dateDay}</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", overflow: "hidden", minWidth: 0 }}>
             <span style={{ fontSize: 9, letterSpacing: "0.1em", fontWeight: 800, color: A }}>DATE</span>
-            <span style={{ fontSize: 12, fontWeight: 800, color: FG, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{date}</span>
+            <span style={{ fontSize: "clamp(10px, 2.8vw, 12px)", fontWeight: 800, color: FG, lineHeight: 1.25, wordBreak: "break-word" }}>{date}</span>
             <span style={{ fontSize: 10, color: M, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{displayTime}</span>
           </div>
         </div>
@@ -1183,7 +1194,9 @@ function Hero({ event, heroRef }) {
   }
 
   const title = event?.title || "SOLSTICE";
-  const date = event?.startDate ? event.startDate.split('-').reverse().join('.') : "21.06.26";
+  const startDateStr = event?.startDate ? event.startDate.split('-').reverse().join('.') : "21.06.26";
+  const endDateStr = event?.endDate && event.endDate !== event.startDate ? event.endDate.split('-').reverse().join('.') : null;
+  const date = endDateStr ? `${startDateStr} - ${endDateStr}` : startDateStr;
   const venueStr = event?.venueFullAddress || "Mumbai";
   const getVenueParts = () => {
     let cleanStr = stripPinAndCountry(venueStr);
@@ -1247,6 +1260,15 @@ function Hero({ event, heroRef }) {
       const d = new Date(event.startDate);
       const day = String(d.getDate()).padStart(2, '0');
       const month = d.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+      if (event?.endDate && event.endDate !== event.startDate) {
+        const dEnd = new Date(event.endDate);
+        const endDay = String(dEnd.getDate()).padStart(2, '0');
+        const endMonth = dEnd.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+        return {
+          day: `${day}-${endDay}`,
+          month: month === endMonth ? month : `${month}-${endMonth}`
+        };
+      }
       return { day, month };
     } catch (err) {
       return { day: "08", month: "JUN" };
