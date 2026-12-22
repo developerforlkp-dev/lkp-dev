@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import cn from "classnames";
 import styles from "./CheckoutComplete.module.sass";
 import CheckoutSlider from "./CheckoutSlider";
@@ -577,6 +578,11 @@ const CheckoutComplete = () => {
         <div className={styles.row}>
           <div className={styles.col}>
             <CheckoutSlider className={styles.slider} gallery={gallery} />
+            <div className={styles.leftBookingsWrap}>
+              <Link className={cn("button-stroke", styles.leftBookingsBtn)} to="/bookings">
+                Your bookings
+              </Link>
+            </div>
           </div>
           <div className={styles.col}>
             <CheckoutCompleteComponent
