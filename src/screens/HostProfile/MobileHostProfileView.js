@@ -293,16 +293,14 @@ export default function MobileHostProfileView({
 
               <h1
                 style={{
-                  fontSize: 22,
+                  fontSize: "clamp(17px, 5vw, 22px)",
                   fontWeight: 800,
-                  lineHeight: 1.15,
+                  lineHeight: 1.2,
                   margin: 0,
                   color: FG,
                   letterSpacing: "-0.02em",
                   fontFamily: '"Plus Jakarta Sans", "Inter", sans-serif',
-                  whiteSpace: "nowrap",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
+                  overflowWrap: "anywhere",
                 }}
               >
                 {hostName}
