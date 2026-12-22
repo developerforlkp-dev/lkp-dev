@@ -130,10 +130,18 @@ const PriceDetails = ({
                 }
 
                 if (item?.subtitle) {
+                  const matchedAddons =
+                    typeof item.subtitle === "string" && /add-?ons/i.test(item.title || "")
+                      ? item.subtitle.match(/[^—]+—\s*(?:[A-Za-z₹$€£]+\s*)?[\d,.]+/g)
+                      : null;
+                  const formattedSubtitle =
+                    matchedAddons && matchedAddons.length > 0
+                      ? matchedAddons.map((s) => s.trim()).join("\n")
+                      : item.subtitle;
                   return (
                     <div className={styles.priceDetailsStack}>
                       <span className={styles.mainLabel}>{item.title}</span>
-                      <span className={styles.calculationLabel}>{item.subtitle}</span>
+                      <span className={styles.calculationLabel} style={{ whiteSpace: "pre-line" }}>{formattedSubtitle}</span>
                     </div>
                   );
                 }
