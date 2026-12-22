@@ -339,11 +339,16 @@ export default function RelatedListingsStrip({
           background-color: rgba(0, 151, 178, 0.08);
           box-shadow: 0 0 0 6px rgba(0, 151, 178, 0.08);
         }
+        @media (max-width: 768px) {
+          .related-strip-header {
+            padding: 0 16px !important;
+          }
+        }
       `}</style>
       <div style={{ maxWidth: 1320, margin: "0 auto" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, marginBottom: 24 }}>
+        <div className="related-strip-header" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, marginBottom: 24 }}>
           <h3 style={{ fontSize: "clamp(2.5rem, 4vw, 3.5rem)", fontWeight: 700, lineHeight: 1.1, color: "var(--FG, #131313)", margin: 0, fontFamily: '"Cormorant Garamond", "Playfair Display", serif', letterSpacing: "-0.02em", ...titleStyle }}>{title}</h3>
-          <div style={{ display: "flex", gap: 10 }}>
+          <div style={{ display: "flex", gap: 10, flexShrink: 0 }}>
             <button
               type="button"
               onClick={scrollLeft}
