@@ -303,10 +303,37 @@ const ExperienceSkeleton = () => (
 // ─── Host Profile Skeleton ────────────────────────────────────────────────────
 
 const HostSkeleton = () => (
-  <div className={styles.hostSkeleton}>
-    <Shimmer className={styles.hostAvatar} />
-    <Shimmer className={styles.hostName} />
-    <Shimmer className={styles.hostBio} />
+  <div className={styles.hostSkeleton} style={{ alignItems: "stretch", textAlign: "left", gap: 24 }}>
+    {/* Hero Card */}
+    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 20, padding: "28px 32px", borderRadius: 24, border: "1px solid rgba(119,126,144,0.16)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 20, flex: "1 1 260px" }}>
+        <Shimmer style={{ width: 88, height: 88, borderRadius: "50%", flexShrink: 0 }} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
+          <Shimmer style={{ width: 96, height: 12, borderRadius: 6 }} />
+          <Shimmer style={{ width: "min(220px, 70%)", height: 28, borderRadius: 8 }} />
+          <Shimmer style={{ width: 150, height: 14, borderRadius: 6 }} />
+        </div>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <Shimmer style={{ width: 180, height: 52, borderRadius: 16 }} />
+        <Shimmer style={{ width: 40, height: 40, borderRadius: "50%" }} />
+      </div>
+    </div>
+
+    {/* About Host Section (flat, no card) */}
+    <div style={{ display: "flex", flexDirection: "column", gap: 14, paddingBottom: 24, borderBottom: "1px solid rgba(119,126,144,0.16)" }}>
+      <Shimmer style={{ width: 140, height: 26, borderRadius: 8 }} />
+      <Shimmer style={{ width: "85%", height: 14, borderRadius: 6 }} />
+      <Shimmer style={{ width: "60%", height: 14, borderRadius: 6 }} />
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, marginTop: 4 }}>
+        <Shimmer style={{ width: 130, height: 34, borderRadius: 999 }} />
+        <Shimmer style={{ width: 84, height: 30, borderRadius: 999 }} />
+        <Shimmer style={{ width: 72, height: 30, borderRadius: 999 }} />
+        <Shimmer style={{ width: 96, height: 30, borderRadius: 999 }} />
+      </div>
+    </div>
+
+    {/* Listings Grid */}
     <div className={styles.hostCards}>
       {Array.from({ length: 3 }).map((_, i) => (
         <SkeletonCard key={i} />
