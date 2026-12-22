@@ -3818,6 +3818,18 @@ const ViewDetails = () => {
                 <div className={styles.summaryValue}>{booking.reservationDate}</div>
               </div>
             )}
+            {booking.stayData && (booking.originalData?.checkOutDate || booking.stayData?.checkOutDate || booking.endDate) && (
+              <div className={styles.summaryItem}>
+                <div className={styles.summaryLabel}>Check-out Date</div>
+                <div className={styles.summaryValue}>
+                  {booking.originalData?.checkOutDate
+                    ? formatDate(booking.originalData.checkOutDate)
+                    : booking.stayData?.checkOutDate
+                      ? formatDate(booking.stayData.checkOutDate)
+                      : booking.endDate}
+                </div>
+              </div>
+            )}
             {(booking.startTime || booking.endTime) && (
               <div className={styles.summaryItem}>
                 <div className={styles.summaryLabel}>
