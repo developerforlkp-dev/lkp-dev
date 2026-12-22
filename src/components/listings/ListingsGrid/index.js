@@ -105,7 +105,7 @@ const ListCard = ({ item, listing }) => {
                   )}
                 </>
               ) : (
-                <span className={styles.ratingVal}>{isStay ? "New Stay" : "Newly Featured"}</span>
+                <span className={styles.ratingVal}>{isStay ? "New Stay" : "New"}</span>
               )}
             </div>
           </div>
