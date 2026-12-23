@@ -115,7 +115,7 @@ const Item = ({ className, item, row, car, hidePrice, hideWishlist }) => {
     return isEventCardClosed(item, raw, isEvent);
   })();
 
-  const canShowNewBadge = !location.pathname.includes('/listings') || isStayCard;
+  const canShowNewBadge = true;
   const hasActualRating = Number(item.rating) > 0;
   const hasRatingOrBadge = !shouldHideRating && (hasActualRating || canShowNewBadge);
   const hasPriceToDisplay = !shouldHidePrice && displayPrice;

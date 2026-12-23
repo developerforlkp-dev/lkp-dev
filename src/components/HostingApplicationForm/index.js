@@ -504,6 +504,11 @@ const HostingApplicationForm = ({ visible, onClose }) => {
                 name="address" 
                 value={formData.address} 
                 onChange={handleChange} 
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                  }
+                }}
                 placeholder="Search your address or area on Google Maps..." 
                 disabled={loading} 
               />

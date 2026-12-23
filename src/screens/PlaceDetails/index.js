@@ -5,7 +5,7 @@ import { useLocation, Link, useHistory, useParams } from "react-router-dom";
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValue, useSpring, useInView, animate, useAnimationFrame } from "framer-motion";
 import {
   MapPin, Clock, Ticket, Star, Sparkles, Calendar, ArrowDown, ExternalLink, Map, Navigation,
-  Phone, Globe, Send, Info, User, Check, XCircle, Briefcase, Share2, Camera, Heart, X, Building, ChevronDown, Car, ShieldAlert
+  Phone, Globe, Send, Info, User, Check, XCircle, Briefcase, Share2, Camera, Heart, X, Building, ChevronDown, Car, ShieldAlert, CloudSun
 } from "lucide-react";
 import cn from "classnames";
 import Loader from "../../components/Loader";
@@ -1067,6 +1067,29 @@ function PlaceDescription({ place }) {
             })}
           </div>
 
+          {Boolean(place?.weatherDependency) && (
+            <div style={{
+              background: S,
+              border: `1px solid ${B}`,
+              borderLeft: `3px solid ${A}`,
+              borderRadius: 14,
+              padding: "12px 14px",
+              display: "flex",
+              alignItems: "flex-start",
+              gap: 10
+            }}>
+              <CloudSun size={18} color={A} style={{ flexShrink: 0, marginTop: 2 }} />
+              <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
+                <span style={{ fontSize: 10, textTransform: "uppercase", letterSpacing: "0.08em", color: A, fontWeight: 700, fontFamily: '"Inter", sans-serif' }}>
+                  Weather Dependent
+                </span>
+                <span style={{ fontSize: 12.5, lineHeight: 1.5, color: FG, fontFamily: '"Inter", sans-serif' }}>
+                  {place?.weatherDependencyReason || "Experience and accessibility may depend on weather conditions."}
+                </span>
+              </div>
+            </div>
+          )}
+
           {/* Description Text */}
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <div>
@@ -1184,6 +1207,32 @@ function PlaceDescription({ place }) {
               {place?.placeName ? `Discover ${place.placeName}` : "The Experience"}
             </h3>
           </div>
+
+          {Boolean(place?.weatherDependency) && (
+            <div style={{
+              background: S,
+              border: `1px solid ${B}`,
+              borderLeft: `3px solid ${A}`,
+              borderRadius: 14,
+              padding: "14px 18px",
+              display: "flex",
+              alignItems: "flex-start",
+              gap: 12,
+              maxWidth: 760,
+              margin: "0 auto",
+              width: "100%"
+            }}>
+              <CloudSun size={20} color={A} style={{ flexShrink: 0, marginTop: 2 }} />
+              <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                <span style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.1em", color: A, fontWeight: 700, fontFamily: '"Inter", sans-serif' }}>
+                  Weather Dependent
+                </span>
+                <span style={{ fontSize: 14, lineHeight: 1.55, color: FG, fontFamily: '"Inter", sans-serif' }}>
+                  {place?.weatherDependencyReason || "Experience and accessibility may depend on weather conditions."}
+                </span>
+              </div>
+            </div>
+          )}
 
           <div style={{ position: "relative" }}>
             <div style={{

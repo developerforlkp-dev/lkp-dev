@@ -12,7 +12,7 @@
         gap: 20px
     +m
         grid-template-columns: repeat(2, minmax(0, 1fr))
-        gap: 12px
+        gap: 8px
 
 // ─── List View Mode ───────────────────────────────────────────────────────────
 .listGrid
@@ -48,20 +48,22 @@
                 &:before
                     padding-bottom: 60% !important
     +m
-        border-radius: 14px !important
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07) !important
-        border-color: transparent !important
+        border-radius: 12px !important
+        overflow: hidden !important
+        box-shadow: none !important
+        border: none !important
         +dark
-            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25) !important
-            border-color: $n3 !important
-        // Square-ish image ratio for 2-col layout
+            box-shadow: none !important
+            border: none !important
+        // Compact image ratio for 2-col layout
         :global
             div[class*="preview"]
+                border-radius: 12px 12px 0 0 !important
                 &:before
-                    padding-bottom: 62% !important
+                    padding-bottom: 54% !important
         // Tight body padding for narrow columns
         :global(.body)
-            padding: 10px 10px 12px !important
+            padding: 8px 8px 10px !important
         // Smaller title for narrow columns
         :global(.title)
             font-size: 13px !important
