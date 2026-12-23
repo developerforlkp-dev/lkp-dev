@@ -22,10 +22,12 @@ const ListCard = ({ item, listing }) => {
   const isEvent = item.url && item.url.includes("event");
   const pricePeriod = isStay ? " / night" : (isEvent ? " / ticket" : " / person");
 
-  const locationText = [
-    listing?.city || listing?.locationName || listing?.location,
-    listing?.state
-  ].filter(Boolean).join(", ");
+  const locationText =
+    item?.location ||
+    [
+      listing?.city || listing?.locationName || listing?.location,
+      listing?.state
+    ].filter(Boolean).join(", ");
 
   const maxGuests = listing?.maxGuests || listing?.maxAdults || listing?.capacity || listing?.totalCapacity || listing?.maxSeats;
 
@@ -105,7 +107,7 @@ const ListCard = ({ item, listing }) => {
                   )}
                 </>
               ) : (
-                <span className={styles.ratingVal}>{isStay ? "New Stay" : "New"}</span>
+                <span className={styles.ratingVal}>New</span>
               )}
             </div>
           </div>
@@ -134,7 +136,7 @@ const ListCard = ({ item, listing }) => {
           )}
 
           <div className={styles.ctaButton}>
-            {isStay ? "Reserve" : "View Details"}
+            Reserve
           </div>
         </div>
       </div>

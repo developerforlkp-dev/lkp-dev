@@ -247,13 +247,13 @@ const getListingPrice = (listing, entityType) => {
   const priceDisplay = hasPrice ? `From ₹${price.toLocaleString("en-IN")}${suffix}` : null;
 
   // Location formatting
-  const district = listing.district || listing.city || listing.location || listing.cityArea || listing.meetingCity;
-  const state = listing.state || listing.country || listing.meetingCountry;
+  const district = listing.district || listing.city || listing.venueCity || listing.location || listing.cityArea || listing.meetingCity || listing.venueName;
+  const state = listing.state || listing.venueState || listing.country || listing.meetingCountry;
   let locationParts = [district, state].filter(Boolean);
   if (locationParts.length === 2 && locationParts[0] === locationParts[1]) {
     locationParts = [locationParts[0]];
   }
-  let locationText = isCategory ? null : (locationParts.join(", ") || listing.locationName);
+  let locationText = isCategory ? null : (locationParts.join(", ") || listing.locationName || listing.venueFullAddress || listing.venueAddress);
 
   if (!isCategory && (locationText === "India" || locationText === "TBD, India" || locationText === "TBD")) {
     locationText = listing.cityArea || listing.state || listing.address || "India";
@@ -384,13 +384,13 @@ const transformListingToDestinationHorizontal = (listing, section) => {
   const coverPhotoUrl = formatImageUrl(getEntityImageUrl(listing));
 
   // Location formatting
-  const district = listing.district || listing.city || listing.location || listing.cityArea || listing.meetingCity;
-  const state = listing.state || listing.country || listing.meetingCountry;
+  const district = listing.district || listing.city || listing.venueCity || listing.location || listing.cityArea || listing.meetingCity || listing.venueName;
+  const state = listing.state || listing.venueState || listing.country || listing.meetingCountry;
   let locationParts = [district, state].filter(Boolean);
   if (locationParts.length === 2 && locationParts[0] === locationParts[1]) {
     locationParts = [locationParts[0]];
   }
-  let locationText = isCategory ? null : (locationParts.join(", ") || listing.locationName);
+  let locationText = isCategory ? null : (locationParts.join(", ") || listing.locationName || listing.venueFullAddress || listing.venueAddress);
 
   if (!isCategory && (locationText === "India" || locationText === "TBD, India" || locationText === "TBD")) {
     locationText = listing.cityArea || listing.state || listing.address || "India";
